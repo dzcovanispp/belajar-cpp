@@ -48,7 +48,9 @@ export default function ExerciseShell({
         <button
           type="button"
           onClick={onCheck}
-          disabled={!canCheck}
+          disabled={
+            !canCheck || status === 'revealed' || status === 'correct'
+          }
           className="rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           Cek Jawaban

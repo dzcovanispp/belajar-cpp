@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { FillBlankExercise } from '../../types/curriculum'
 import ExerciseShell from './ExerciseShell'
@@ -16,6 +16,7 @@ export default function FillBlankExerciseView({ exercise, onSolved }: Props) {
   const [values, setValues] = useState<string[]>(() =>
     Array.from({ length: totalBlanks }, () => ''),
   )
+  const codeRef = useRef<HTMLDivElement>(null)
 
   const flow = useExerciseFlow(() =>
     exercise.blanks.every((alternatives, index) =>
@@ -56,7 +57,8 @@ export default function FillBlankExerciseView({ exercise, onSolved }: Props) {
         ? values.findIndex((value, i) => i !== current && normalizeText(value) === '')
         : values.findIndex((value) => normalizeText(value) === '')
     if (nextEmpty >= 0) {
-      const input = document.querySelector<HTMLInputElement>(
+      // Cari di dalam kartu soal ini saja, karena soal lain bisa ikut ter-mount.
+      const input = codeRef.current?.querySelector<HTMLInputElement>(
         `input[data-blank="${nextEmpty}"]`,
       )
       input?.focus()
@@ -83,7 +85,10 @@ export default function FillBlankExerciseView({ exercise, onSolved }: Props) {
         flow.reset()
       }}
     >
-      <div className="overflow-hidden rounded-2xl bg-code p-4 font-mono text-[13px] leading-7">
+      <div
+        ref={codeRef}
+        className="overflow-hidden rounded-2xl bg-code p-4 font-mono text-[13px] leading-7"
+      >
         {lines.map((line, lineIndex) => {
           const parts = line.split('___')
           return (

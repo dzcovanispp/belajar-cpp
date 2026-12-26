@@ -6,6 +6,7 @@ import HeroBanner from '../components/home/HeroBanner'
 import ProgressTools from '../components/home/ProgressTools'
 import {
   countCompletedLessons,
+  isCourseComplete,
   resumeLesson,
   sections,
   totalLessons,
@@ -23,10 +24,15 @@ export default function HomePage() {
   // Hero cuma bilang "Lanjut: ..." kalau memang sudah ada progres.
   // Pemula total tetap melihat "Mulai Belajar".
   const nextLesson = resumeLesson(completed, lastLessonId)
+  const allDone = isCourseComplete(completed)
 
   return (
     <div>
-      <HeroBanner targetLesson={nextLesson} hasProgress={hasProgress} />
+      <HeroBanner
+        targetLesson={nextLesson}
+        hasProgress={hasProgress}
+        allDone={allDone}
+      />
 
       <FeatureCards />
 
@@ -61,6 +67,15 @@ export default function HomePage() {
                 style={{ width: `${percent}%` }}
               />
             </div>
+            {allDone && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-blue-ink">
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-emerald-600"
+                  aria-hidden="true"
+                />
+                Semua materi sudah selesai.
+              </p>
+            )}
           </div>
         </div>
 

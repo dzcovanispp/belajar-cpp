@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import {
   AlertTriangle,
   ArrowLeft,
@@ -52,6 +53,7 @@ export default function LessonPage() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [tab, setTab] = useState(0)
   const [solved, setSolved] = useState<Record<string, boolean>>({})
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
 
   // Di HP daftar materi mulai tertutup; di layar lebar mulai terbuka.
   // Ikut menyesuaikan kalau jendela diubah ukurannya.
@@ -95,6 +97,25 @@ export default function LessonPage() {
 
   const closeSidebar = () => {
     if (!isWideScreen) setSidebarOpen(false)
+  }
+
+  /** Pindah tab soal pakai tombol panah kiri/kanan, Home, dan End. */
+  const onTabKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    const handled = ['ArrowRight', 'ArrowLeft', 'Home', 'End']
+    if (!handled.includes(event.key)) return
+    const last = exercises.length - 1
+    if (last < 0) return
+    event.preventDefault()
+    let nextIndex = index
+    if (event.key === 'ArrowRight') nextIndex = index === last ? 0 : index + 1
+    else if (event.key === 'ArrowLeft') nextIndex = index === 0 ? last : index - 1
+    else if (event.key === 'Home') nextIndex = 0
+    else nextIndex = last
+    setTab(nextIndex)
+    tabRefs.current[nextIndex]?.focus()
   }
 
   const finishAndNext = () => {
@@ -188,6 +209,15 @@ export default function LessonPage() {
                         />
                       )}
                     </h1>
+                    {isCompleted(lesson.id) && (
+                      <button
+                        type="button"
+                        onClick={() => progressStore.unmarkComplete(lesson.id)}
+                        className="mt-1.5 text-xs font-medium text-ink-muted underline underline-offset-2 transition-colors hover:text-blue-ink"
+                      >
+                        Tandai belum selesai
+                      </button>
+                    )}
                   </header>
 
                   <div className="mt-5 grid gap-6 lg:grid-cols-2">
@@ -257,8 +287,15 @@ export default function LessonPage() {
                                 key={exercise.id}
                                 type="button"
                                 role="tab"
+                                id={`soal-tab-${i}`}
+                                aria-controls={`soal-panel-${i}`}
                                 aria-selected={tab === i}
+                                tabIndex={tab === i ? 0 : -1}
+                                ref={(el) => {
+                                  tabRefs.current[i] = el
+                                }}
                                 onClick={() => setTab(i)}
+                                onKeyDown={(event) => onTabKeyDown(event, i)}
                                 className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                                   tab === i
                                     ? 'bg-blue-soft text-blue-ink'
@@ -276,20 +313,27 @@ export default function LessonPage() {
                             ))}
                           </div>
 
-                          {exercises[tab] && (
-                            <div className="mt-3" role="tabpanel">
+                          {exercises.map((exercise, i) => (
+                            <div
+                              key={`${lesson.id}-${exercise.id}`}
+                              id={`soal-panel-${i}`}
+                              aria-labelledby={`soal-tab-${i}`}
+                              role="tabpanel"
+                              tabIndex={0}
+                              className="mt-3"
+                              hidden={tab !== i}
+                            >
                               <ExerciseView
-                                key={`${lesson.id}-${exercises[tab].id}`}
-                                exercise={exercises[tab]}
+                                exercise={exercise}
                                 onSolved={() =>
                                   setSolved((prev) => ({
                                     ...prev,
-                                    [exercises[tab].id]: true,
+                                    [exercise.id]: true,
                                   }))
                                 }
                               />
                             </div>
-                          )}
+                          ))}
                         </>
                       ) : (
                         <div className="rounded-2xl border border-dashed border-line bg-surface p-5 text-sm text-ink-muted">

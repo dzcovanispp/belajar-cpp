@@ -488,6 +488,7 @@ const content: Record<string, LessonContent> = {
           'Ada switch (hari) dengan case 1 dan case 2',
           'Cetak "Senin" untuk case 1 dan "Selasa" untuk case 2',
           'Ada default untuk nilai lain',
+          'Ada break setelah tiap case',
         ],
         checks: [
           {

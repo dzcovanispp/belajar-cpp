@@ -1,8 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { FileCode2, Home, LayoutGrid, PlayCircle, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { APP } from '../../config'
-import { resumeLesson } from '../../data/sections/catalog'
+import {
+  isCourseComplete,
+  resumeLesson,
+} from '../../data/sections/catalog'
 import { useProgress } from '../../hooks/useProgress'
 import { routes } from '../../routes'
 import Container from './Container'
@@ -10,10 +13,16 @@ import QuickSearch from './QuickSearch'
 
 export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false)
+  const closeSearch = useCallback(() => setSearchOpen(false), [])
   const location = useLocation()
   const { completed, lastLessonId, hasProgress } = useProgress()
+  const allDone = isCourseComplete(completed)
   const nextLesson = resumeLesson(completed, lastLessonId)
-  const ctaLabel = hasProgress ? 'Lanjut Belajar' : 'Mulai Belajar'
+  const ctaLabel = allDone
+    ? 'Ulangi Belajar'
+    : hasProgress
+      ? 'Lanjut Belajar'
+      : 'Mulai Belajar'
   const ctaTo = routes.materi(nextLesson.slug)
   const onHome = location.pathname === routes.home
   const onRingkasan = location.pathname === routes.ringkasan
@@ -113,7 +122,7 @@ export default function Navbar() {
         </Container>
       </header>
 
-      <QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <QuickSearch open={searchOpen} onClose={closeSearch} />
     </>
   )
 }

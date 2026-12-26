@@ -9,6 +9,8 @@ export function useExerciseFlow(isCorrect: () => boolean) {
 
   /** Cek jawaban. Hasilnya dikembalikan supaya pemanggil tahu benar atau tidak. */
   const check = (): boolean => {
+    // Jawaban yang sudah ditampilkan atau sudah benar tidak perlu dicek ulang.
+    if (status === 'revealed' || status === 'correct') return false
     const ok = isCorrect()
     setStatus(ok ? 'correct' : 'wrong')
     return ok

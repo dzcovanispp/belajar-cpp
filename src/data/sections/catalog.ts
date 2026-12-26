@@ -96,9 +96,15 @@ export function firstUnfinishedLesson(completed: string[]): CatalogLesson {
   )
 }
 
+/** Semua materi sudah selesai? */
+export function isCourseComplete(completed: string[]): boolean {
+  return allLessons.every((lesson) => completed.includes(lesson.id))
+}
+
 /**
  * Materi yang akan dibuka tombol "Lanjut Belajar":
- * materi terakhir yang dibuka kalau ada, kalau tidak materi pertama yang belum selesai.
+ * materi terakhir yang dibuka kalau belum selesai, kalau tidak materi pertama yang
+ * belum selesai; kalau semua sudah selesai, mulai lagi dari materi pertama.
  */
 export function resumeLesson(
   completed: string[],
@@ -107,5 +113,6 @@ export function resumeLesson(
   const last = lastLessonId
     ? allLessons.find((lesson) => lesson.id === lastLessonId)
     : undefined
-  return last ?? firstUnfinishedLesson(completed)
+  if (last && !completed.includes(last.id)) return last
+  return firstUnfinishedLesson(completed)
 }

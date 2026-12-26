@@ -1,4 +1,4 @@
-import { ArrowRight, PlayCircle } from 'lucide-react'
+import { ArrowRight, PlayCircle, RotateCcw } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { APP } from '../../config'
 import type { CatalogLesson } from '../../data/sections/catalog'
@@ -11,6 +11,8 @@ interface HeroBannerProps {
   targetLesson?: CatalogLesson
   /** Kalau sudah ada progres, label berubah jadi "Lanjut: [Materi]". */
   hasProgress: boolean
+  /** Semua materi sudah selesai: tombol mengajak mengulang dari materi pertama. */
+  allDone?: boolean
 }
 
 /**
@@ -20,13 +22,16 @@ interface HeroBannerProps {
 export default function HeroBanner({
   targetLesson,
   hasProgress,
+  allDone = false,
 }: HeroBannerProps) {
   const continueMode = hasProgress && Boolean(targetLesson)
-  const label = continueMode
-    ? `Lanjut: ${targetLesson?.title}`
-    : 'Mulai Belajar'
+  const label = allDone
+    ? 'Ulangi dari Awal'
+    : continueMode
+      ? `Lanjut: ${targetLesson?.title}`
+      : 'Mulai Belajar'
   const to = targetLesson ? routes.materi(targetLesson.slug) : routes.home
-  const PlayIcon = continueMode ? PlayCircle : ArrowRight
+  const PlayIcon = allDone ? RotateCcw : continueMode ? PlayCircle : ArrowRight
 
   return (
     <section

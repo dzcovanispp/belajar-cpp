@@ -1,9 +1,25 @@
 import { useSyncExternalStore } from 'react'
 import type { ProgressState } from '../types/curriculum'
+import { allLessons } from '../data/sections/catalog'
 
 const STORAGE_KEY = 'belajar-cpp-progress-v1'
 
 const EMPTY: ProgressState = { completed: [], lastLessonId: null }
+
+const knownLessonIds = new Set(allLessons.map((lesson) => lesson.id))
+
+/** Buang id yang bukan materi asli dan id ganda, supaya data cadangan tidak mengotori progres. */
+function cleanCompleted(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  const ids = value.filter(
+    (id): id is string => typeof id === 'string' && knownLessonIds.has(id),
+  )
+  return [...new Set(ids)]
+}
+
+function cleanLastLesson(value: unknown): string | null {
+  return typeof value === 'string' && knownLessonIds.has(value) ? value : null
+}
 
 let state: ProgressState = load()
 const listeners = new Set<() => void>()
@@ -14,11 +30,8 @@ function load(): ProgressState {
     if (!raw) return EMPTY
     const parsed = JSON.parse(raw) as Partial<ProgressState>
     return {
-      completed: Array.isArray(parsed.completed)
-        ? parsed.completed.filter((id): id is string => typeof id === 'string')
-        : [],
-      lastLessonId:
-        typeof parsed.lastLessonId === 'string' ? parsed.lastLessonId : null,
+      completed: cleanCompleted(parsed.completed),
+      lastLessonId: cleanLastLesson(parsed.lastLessonId),
     }
   } catch {
     return EMPTY
@@ -66,28 +79,6 @@ export const progressStore = {
 
   reset() {
     save({ ...EMPTY, completed: [], lastLessonId: null })
-  },
-
-  /** Teks JSON siap dibagikan/disimpan sebagai cadangan. */
-  exportJSON(): string {
-    return JSON.stringify(state, null, 2)
-  },
-
-  /** Baca cadangan JSON. Return false kalau isinya tidak valid. */
-  importJSON(text: string): boolean {
-    try {
-      const parsed = JSON.parse(text) as Partial<ProgressState>
-      if (!parsed || typeof parsed !== 'object') return false
-      const completed = Array.isArray(parsed.completed)
-        ? parsed.completed.filter((id): id is string => typeof id === 'string')
-        : []
-      const lastLessonId =
-        typeof parsed.lastLessonId === 'string' ? parsed.lastLessonId : null
-      save({ completed, lastLessonId })
-      return true
-    } catch {
-      return false
-    }
   },
 }
 

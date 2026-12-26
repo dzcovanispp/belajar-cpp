@@ -483,7 +483,7 @@ const content: Record<string, LessonContent> = {
           'Lengkapi nama tipe enum dan salah satu pilihannya supaya blok if jalan.',
         code: '#include <iostream>\nenum Arah { UTARA, TIMUR, SELATAN, BARAT };\nint main() {\n    ___ arah = ___;\n    if (arah == TIMUR) std::cout << "Ke timur\\n";\n    return 0;\n}',
         blanks: [
-          ['Arah', 'arah'],
+          ['Arah'],
           ['TIMUR'],
         ],
         hint: 'Tipe variabelnya adalah nama enum (Arah), dan pilihannya ditulis huruf besar tanpa kutip.',

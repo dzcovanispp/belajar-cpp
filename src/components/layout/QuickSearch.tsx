@@ -10,19 +10,31 @@ interface QuickSearchProps {
   onClose: () => void
 }
 
-function score(lesson: CatalogLesson, query: string): number {
-  const q = query.toLowerCase()
+function scoreToken(lesson: CatalogLesson, token: string): number {
   const title = lesson.title.toLowerCase()
   const id = lesson.id.toLowerCase()
-  if (id === q) return 100
-  if (title.startsWith(q)) return 80
-  if (title.includes(q)) return 60
-  if (id.startsWith(q)) return 50
+  if (id === token) return 100
+  if (title.startsWith(token)) return 80
+  if (title.includes(token)) return 60
+  if (id.startsWith(token)) return 50
   const keywords = lesson.keywords ?? []
-  if (keywords.some((word) => word.toLowerCase() === q)) return 45
-  if (keywords.some((word) => word.toLowerCase().includes(q))) return 30
-  if (lesson.sectionTitle.toLowerCase().includes(q)) return 10
+  if (keywords.some((word) => word.toLowerCase() === token)) return 45
+  if (keywords.some((word) => word.toLowerCase().includes(token))) return 30
+  if (lesson.sectionTitle.toLowerCase().includes(token)) return 10
   return 0
+}
+
+/** Semua kata dalam pencarian harus cocok; nilainya dijumlah supaya yang paling pas di atas. */
+function score(lesson: CatalogLesson, query: string): number {
+  const tokens = query.toLowerCase().split(/\s+/).filter(Boolean)
+  if (tokens.length === 0) return 0
+  let total = 0
+  for (const token of tokens) {
+    const value = scoreToken(lesson, token)
+    if (value === 0) return 0
+    total += value
+  }
+  return total
 }
 
 export default function QuickSearch({ open, onClose }: QuickSearchProps) {
@@ -34,6 +46,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
   useEffect(() => {
     if (!open) return
     setQuery('')
+    const previousFocus = document.activeElement as HTMLElement | null
     const timer = window.setTimeout(() => inputRef.current?.focus(), 30)
 
     const previousOverflow = document.body.style.overflow
@@ -65,6 +78,8 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
       window.clearTimeout(timer)
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKey)
+      // Kembalikan fokus ke tombol yang tadi dipakai membuka pencarian.
+      previousFocus?.focus()
     }
   }, [open, onClose])
 
@@ -110,6 +125,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onInputKey}
+            aria-label="Kata kunci pencarian materi"
             placeholder="Cari materi, misal: if, loop, cout..."
             className="w-full bg-transparent text-base text-ink outline-none placeholder:text-ink-muted"
           />
