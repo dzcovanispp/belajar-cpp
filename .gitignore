@@ -16,3 +16,4 @@ revisi/
 
 # arsip materi versi lama (web kuis) - tidak ikut di-deploy
 .archive/
+.vercel
