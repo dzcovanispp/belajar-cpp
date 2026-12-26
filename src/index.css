@@ -1,0 +1,106 @@
+/* Tema: Biru–Putih–Oranye lembut. Semua warna diambil dari AGENTS.md. */
+@import "tailwindcss";
+
+@theme {
+  /* Warna dasar */
+  --color-page: #f5f8fc;
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+
+  /* Biru */
+  --color-hero-from: #3b6fd8;
+  --color-hero-to: #5e92ec;
+  --color-blue-soft: #eaf2ff;
+  --color-blue-ink: #2553a6;
+
+  /* Oranye */
+  --color-accent: #f08a3c;
+  --color-accent-hover: #de7728;
+  --color-orange-soft: #fff3e8;
+  --color-orange-ink: #b85a14;
+  /* Versi lebih gelap khusus teks di atas latar oranye lembut (kontras 4.88:1). */
+  --color-orange-deep: #ab5210;
+
+  /* Teks & kode */
+  --color-ink: #1e293b;
+  --color-ink-muted: #5a6b82;
+  --color-code: #1e293b;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Cincin fokus yang jelas saat pindah pakai keyboard (Tab). */
+  :focus-visible {
+    outline: 2px solid var(--color-hero-from);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Scrollbar lembut agar tidak mencolok */
+@layer utilities {
+  .scroll-soft {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+}
+
+/* Warna sintaks C++ di atas latar gelap lembut (#1E293B).
+   Hanya pakai keluarga biru, putih, dan oranye agar serasi. */
+.hljs-comment,
+.hljs-quote {
+  color: #8496ad;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #8fb8ff;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title.class_ {
+  color: #b9d3ff;
+}
+
+.hljs-string,
+.hljs-char,
+.hljs-string-link {
+  color: #ffb27a;
+}
+
+.hljs-number,
+.hljs-boolean {
+  color: #ffcf8a;
+}
+
+.hljs-meta,
+.hljs-meta .hljs-keyword,
+.hljs-meta .hljs-string {
+  color: #9ec2f5;
+}
+
+.hljs-title.function_,
+.hljs-function .hljs-title {
+  color: #ffffff;
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: #cbd5e1;
+}
