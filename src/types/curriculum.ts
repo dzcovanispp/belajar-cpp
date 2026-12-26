@@ -4,71 +4,42 @@ export interface CodeLine {
   note: string
 }
 
-interface BaseExercise {
-  id: string
-  /** Instruksi singkat, maksimal 2 kalimat. */
-  instruction: string
-  /** Petunjuk bertahap pertama. */
-  hint: string
-  /** Kenapa jawabannya benar / salah. */
-  explanation: string
+/** Satu bagian kode dan tugasnya, misal `int main()` atau `return 0;`. */
+export interface CodePart {
+  /** Potongan kode / nama fungsi / bagian yang dibahas. */
+  part: string
+  /** Tugasnya apa, 1 kalimat pendek. */
+  role: string
 }
 
-/** Tebak Output: baca kode pendek, pilih atau ketik hasilnya. */
-export interface PredictOutputExercise extends BaseExercise {
-  kind: 'predict-output'
-  code: string
-  options?: string[]
-  /** Jawaban benar (dibandingkan tanpa spasi berlebih). */
-  answer: string
-  /** Terima jawaban tulis tangan juga, bukan cuma pilihan. */
-  acceptTyped?: boolean
+/**
+ * Satu contoh kode lengkap yang siap disalin ke editor.
+ * Judul menjawab "kode ini untuk apa", `codeLines` menjawab "baris ini untuk apa".
+ */
+export interface CodeExample {
+  /** Kode ini untuk apa, 1 kalimat. */
+  title: string
+  /** Baris kode + catatan per baris. */
+  codeLines: CodeLine[]
+  /** Teks yang tampil di layar kalau program dijalankan. */
+  output?: string
 }
 
-/** Lengkapi Kode: isi bagian `___` pada kode. */
-export interface FillBlankExercise extends BaseExercise {
-  kind: 'fill-blank'
-  /** Kode dengan penanda `___` untuk tiap isian. */
-  code: string
-  /** Satu daftar alternatif jawaban benar untuk tiap isian, berurutan. */
-  blanks: string[][]
+/**
+ * Tugas praktik untuk dikerjakan di editor sendiri (bukan di dalam web).
+ * Tidak ada jawaban otomatis di sini.
+ */
+export interface PracticeTask {
+  title: string
+  /** Perintah utama, 1–2 kalimat. */
+  goal: string
+  /** Langkah pengerjaan, urut dari atas ke bawah. */
+  steps: string[]
+  /** Hasil yang seharusnya tampil kalau programnya benar. */
+  expect?: string
+  /** Tantangan tambahan kalau sudah berhasil (opsional). */
+  extra?: string
 }
-
-/** Perbaiki Error: cari 1 kesalahan kecil lalu betulkan. */
-export interface FixBugExercise extends BaseExercise {
-  kind: 'fix-bug'
-  buggyCode: string
-  /** Jawaban benar setelah diperbaiki. */
-  solution: string
-}
-
-/** Satu aturan struktur yang dicek otomatis pada `mini-code`. */
-export interface MiniCodeRule {
-  /** Nama aturan yang ditampilkan kalau belum terpenuhi. */
-  label: string
-  /** Pola regex (gaya JS) yang harus cocok di kode jawaban. */
-  pattern: string
-  /** Opsi regex, default `m` (per baris). */
-  flags?: string
-}
-
-/** Tulis Kode Singkat: tulis 3–8 baris sesuai perintah. */
-export interface MiniCodeExercise extends BaseExercise {
-  kind: 'mini-code'
-  /** Aturan struktur yang ditampilkan sebagai daftar syarat. */
-  requirements: string[]
-  /** Versi otomatis dari syarat; kalau kosong, jawaban dibandingkan dengan contoh. */
-  checks?: MiniCodeRule[]
-  sampleAnswer: string
-}
-
-export type Exercise =
-  | PredictOutputExercise
-  | FillBlankExercise
-  | FixBugExercise
-  | MiniCodeExercise
-
-export type ExerciseKind = Exercise['kind']
 
 /** Isi lengkap satu materi (bagian yang boleh kosong saat belum ditulis). */
 export interface LessonContent {
@@ -76,11 +47,14 @@ export interface LessonContent {
   summary?: string
   /** Kata kunci tambahan untuk pencarian cepat. */
   keywords?: string[]
-  /** Potongan kode contoh yang bisa diklik per baris. */
-  codeLines?: CodeLine[]
-  /** Jebakan umum, maksimal 2 poin. */
+  /** Bedah bagian kode: ini untuk apa, itu untuk apa. */
+  parts?: CodePart[]
+  /** Contoh kode lengkap (minimal 1). */
+  examples?: CodeExample[]
+  /** Tugas praktik di editor sendiri. */
+  practice?: PracticeTask[]
+  /** Jebakan umum, maksimal 3 poin. */
   cautions?: string[]
-  exercises?: Exercise[]
 }
 
 /** Kerangka satu materi: identitas + isi (boleh belum ada). */

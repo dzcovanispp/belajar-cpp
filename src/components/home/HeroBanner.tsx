@@ -54,7 +54,7 @@ export default function HeroBanner({
             {APP.title}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base text-white sm:text-lg lg:mx-0">
-            Materi singkat, bahasa santai, langsung latihan per bagian.
+            Materi + contoh kode lengkap, latihan praktik di editor kamu sendiri.
           </p>
           <Link
             to={to}

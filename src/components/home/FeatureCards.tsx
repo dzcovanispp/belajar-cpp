@@ -1,4 +1,4 @@
-import { ClipboardCheck, Layers, Save } from 'lucide-react'
+import { BookOpenCheck, Layers, Save } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { totalSections } from '../../data/sections/catalog'
 import Container from '../layout/Container'
@@ -17,9 +17,9 @@ const FEATURES: Feature[] = [
     caption: 'Belajar pelan-pelan dari paling dasar.',
   },
   {
-    icon: ClipboardCheck,
-    title: 'Langsung Latihan',
-    caption: 'Tiap materi ada soal cek paham otomatis.',
+    icon: BookOpenCheck,
+    title: 'Contoh & Tugas Praktik',
+    caption: 'Tiap materi ada contoh kode dan tugas untuk dicoba sendiri.',
   },
   {
     icon: Save,
