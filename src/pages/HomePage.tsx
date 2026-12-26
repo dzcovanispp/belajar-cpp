@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Container from '../components/layout/Container'
 import FeatureCards from '../components/home/FeatureCards'
 import HeroBanner from '../components/home/HeroBanner'
+import ProgressTools from '../components/home/ProgressTools'
 import {
   countCompletedLessons,
   resumeLesson,
@@ -62,6 +63,8 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        <ProgressTools />
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {sections.map((section) => {
