@@ -1,16 +1,32 @@
 import { ArrowRight, PlayCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { APP } from '../../config'
 import type { CatalogLesson } from '../../data/sections/catalog'
+import { routes } from '../../routes'
+import Container from '../layout/Container'
 import HeroIllustrationSVG from './HeroIllustrationSVG'
 
 interface HeroBannerProps {
-  /** Kalau ada progres, tombol berubah jadi "Lanjut: [Materi]". */
-  nextLesson: CatalogLesson | null
+  /** Materi yang dibuka saat tombol ditekan. Kosong = belum ada materi sama sekali. */
+  targetLesson?: CatalogLesson
+  /** Kalau sudah ada progres, label berubah jadi "Lanjut: [Materi]". */
+  hasProgress: boolean
 }
 
-export default function HeroBanner({ nextLesson }: HeroBannerProps) {
-  const label = nextLesson ? `Lanjut: ${nextLesson.title}` : 'Mulai Belajar'
-  const to = nextLesson ? `/materi/${nextLesson.slug}` : '/materi/1-1-apa-itu-cpp'
+/**
+ * Banner utama Beranda. Semua tujuannya datang dari props/katalog,
+ * tidak ada slug materi yang ditulis langsung di sini.
+ */
+export default function HeroBanner({
+  targetLesson,
+  hasProgress,
+}: HeroBannerProps) {
+  const continueMode = hasProgress && Boolean(targetLesson)
+  const label = continueMode
+    ? `Lanjut: ${targetLesson?.title}`
+    : 'Mulai Belajar'
+  const to = targetLesson ? routes.materi(targetLesson.slug) : routes.home
+  const PlayIcon = continueMode ? PlayCircle : ArrowRight
 
   return (
     <section
@@ -27,10 +43,10 @@ export default function HeroBanner({ nextLesson }: HeroBannerProps) {
         className="pointer-events-none absolute -bottom-32 right-1/3 h-64 w-64 rounded-full bg-white/5"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-2">
+      <Container className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div className="text-center lg:text-left">
           <h1 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            Belajar C++ dari Nol
+            {APP.title}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base text-white sm:text-lg lg:mx-0">
             Materi singkat, bahasa santai, langsung latihan per bagian.
@@ -39,11 +55,7 @@ export default function HeroBanner({ nextLesson }: HeroBannerProps) {
             to={to}
             className="mt-7 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-base font-semibold text-ink shadow-lg shadow-ink/10 transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            {nextLesson ? (
-              <PlayCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            ) : (
-              <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-            )}
+            <PlayIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="max-w-[16rem] truncate sm:max-w-none">
               {label}
             </span>
@@ -53,7 +65,7 @@ export default function HeroBanner({ nextLesson }: HeroBannerProps) {
         <div className="mx-auto w-full max-w-sm lg:max-w-md">
           <HeroIllustrationSVG />
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

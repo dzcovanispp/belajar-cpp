@@ -10,9 +10,14 @@ import {
   Upload,
   X,
 } from 'lucide-react'
+import Container from '../components/layout/Container'
 import CodeBlock from '../components/lesson/CodeBlock'
 import { cheatSheet } from '../data/cheatsheet'
-import { allLessons, totalLessons } from '../data/sections/catalog'
+import {
+  countCompletedLessons,
+  sections,
+  totalLessons,
+} from '../data/sections/catalog'
 import { progressStore, useProgress } from '../hooks/useProgress'
 
 interface BackupMessage {
@@ -28,14 +33,26 @@ export default function CheatSheetPage() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { completed } = useProgress()
 
-  const doneCount = completed.filter((id) =>
-    allLessons.some((lesson) => lesson.id === id),
-  ).length
+  const doneCount = countCompletedLessons(completed)
+
+  // Judul bagian diambil dari katalog (satu sumber), bukan ditulis ulang di data contekan.
+  const groups = useMemo(
+    () =>
+      cheatSheet
+        .map((group) => ({
+          ...group,
+          title:
+            sections.find((section) => section.id === group.sectionId)?.title ??
+            `Bagian ${group.sectionId}`,
+        }))
+        .sort((a, b) => a.sectionId - b.sectionId),
+    [],
+  )
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return cheatSheet
-    return cheatSheet
+    if (!q) return groups
+    return groups
       .map((group) => ({
         ...group,
         items: group.items.filter(
@@ -45,7 +62,7 @@ export default function CheatSheetPage() {
         ),
       }))
       .filter((group) => group.items.length > 0)
-  }, [query])
+  }, [groups, query])
 
   const exportBackup = () => {
     const blob = new Blob([progressStore.exportJSON()], {
@@ -83,7 +100,7 @@ export default function CheatSheetPage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <Container className="py-8">
       {/* Judul + kotak cari */}
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]">
         <div className="flex items-start gap-3">
@@ -133,7 +150,7 @@ export default function CheatSheetPage() {
           Belum ada sintaks yang cocok. Coba kata lain.
         </div>
       ) : (
-        <div className="mt-6 grid gap-6">
+        <div className="mt-6 grid gap-6 xl:grid-cols-2">
           {filtered.map((group) => (
             <section key={group.sectionId} aria-label={group.title}>
               <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
@@ -226,6 +243,6 @@ export default function CheatSheetPage() {
           </p>
         )}
       </section>
-    </div>
+    </Container>
   )
 }

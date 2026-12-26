@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 4: Mengulang Perintah Otomatis (Loop).
  * Hanya memakai for, while, do-while, break, continue, dan perintah Bagian 1-3.
  */
-export const section04Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '4.1': {
     summary:
       'for mengulang perintah sebanyak jumlah yang sudah pasti. Isinya tiga bagian: mulai dari berapa, ulang selama apa, dan naik berapa.',
@@ -544,4 +544,38 @@ export const section04Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 4: Mengulang Perintah Otomatis (Loop). Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 4,
+  title: 'Mengulang Perintah Otomatis (Loop)',
+  summary: 'Menjalankan perintah berkali-kali tanpa menulis kode berulang.',
+  lessons: [
+    {
+      id: '4.1',
+      slug: '4-1-loop-for',
+      title: 'Perulangan for',
+      keywords: ['for', 'loop', 'ulang'],
+    },
+    {
+      id: '4.2',
+      slug: '4-2-loop-while',
+      title: 'Perulangan while dan do-while',
+      keywords: ['while', 'do-while', 'loop'],
+    },
+    {
+      id: '4.3',
+      slug: '4-3-break-continue',
+      title: 'Mengatur Loop',
+      keywords: ['break', 'continue', 'berhenti', 'lompat'],
+    },
+    {
+      id: '4.4',
+      slug: '4-4-loop-bersarang',
+      title: 'Loop di Dalam Loop',
+      keywords: ['nested', 'pola', 'baris kolom'],
+    },
+  ],
+  content,
 }

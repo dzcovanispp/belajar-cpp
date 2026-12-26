@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 5: Memecah Kode Jadi Fungsi.
  * Hanya memakai perintah Bagian 1-4 ditambah fungsi, parameter, return, dan reference (&).
  */
-export const section05Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '5.1': {
     summary:
       'Fungsi membungkus beberapa baris kode dan memberinya nama supaya bisa dipanggil berulang. Fungsi void tidak memberi hasil, sedangkan fungsi dengan return mengembalikan nilai.',
@@ -547,4 +547,38 @@ export const section05Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 5: Memecah Kode Jadi Fungsi. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 5,
+  title: 'Memecah Kode Jadi Fungsi',
+  summary: 'Membungkus kode ke bagian kecil supaya rapi dan bisa dipakai lagi.',
+  lessons: [
+    {
+      id: '5.1',
+      slug: '5-1-membuat-fungsi',
+      title: 'Membuat & Memanggil Fungsi',
+      keywords: ['fungsi', 'function', 'void', 'return'],
+    },
+    {
+      id: '5.2',
+      slug: '5-2-parameter-fungsi',
+      title: 'Mengirim Data ke Fungsi',
+      keywords: ['parameter', 'argumen'],
+    },
+    {
+      id: '5.3',
+      slug: '5-3-lokal-global',
+      title: 'Wilayah Hidup Variabel',
+      keywords: ['scope', 'lokal', 'global'],
+    },
+    {
+      id: '5.4',
+      slug: '5-4-reference',
+      title: 'Kirim Salinan vs Kirim Aslinya',
+      keywords: ['reference', 'referensi', 'ampersand', 'salinan'],
+    },
+  ],
+  content,
 }

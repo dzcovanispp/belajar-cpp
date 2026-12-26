@@ -3,8 +3,12 @@ import { BookOpen, ChevronDown, CheckCircle2, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { sections } from '../../data/sections/catalog'
 import { useProgress } from '../../hooks/useProgress'
+import { routes } from '../../routes'
 
 /** Dipakai item di dalam sidebar untuk menutup laci di HP setelah klik materi. */
+/** Id elemen daftar materi; dipakai tombol di LessonPage lewat aria-controls. */
+export const SIDEBAR_ID = 'daftar-materi'
+
 const SidebarCloseContext = createContext<() => void>(() => {})
 
 interface LessonSidebarProps {
@@ -14,7 +18,7 @@ interface LessonSidebarProps {
 }
 
 /**
- * Daftar materi model accordion (8 bagian).
+ * Daftar materi model accordion (satu grup per bagian di katalog).
  * - Di layar lebar: panel tipis di kiri (bisa ditutup dengan 1 klik).
  * - Di HP: jadi laci (drawer) dari kiri.
  */
@@ -28,7 +32,7 @@ export default function LessonSidebar({
     const current = sections.find((section) =>
       section.lessons.some((lesson) => lesson.id === currentLessonId),
     )
-    return current ? current.id : 1
+    return current ? current.id : (sections[0]?.id ?? null)
   })
 
   // Saat pindah materi, buka otomatis bagian yang sedang dipelajari.
@@ -51,7 +55,7 @@ export default function LessonSidebar({
       />
 
       <aside
-        id="daftar-materi"
+        id={SIDEBAR_ID}
         aria-label="Daftar materi"
         className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-64 lg:max-w-none lg:shrink-0"
       >
@@ -145,7 +149,7 @@ function SidebarItem({
   return (
     <li>
       <Link
-        to={`/materi/${slug}`}
+        to={routes.materi(slug)}
         onClick={close}
         aria-current={active ? 'page' : undefined}
         className={`flex items-start gap-2 rounded-xl px-2.5 py-2.5 text-sm transition-colors ${

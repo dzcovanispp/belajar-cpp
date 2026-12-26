@@ -1,5 +1,7 @@
 import { ClipboardCheck, Layers, Save } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { totalSections } from '../../data/sections/catalog'
+import Container from '../layout/Container'
 
 interface Feature {
   icon: LucideIcon
@@ -7,10 +9,11 @@ interface Feature {
   caption: string
 }
 
+/** Jumlah bagian diambil dari katalog, bukan ditulis manual. */
 const FEATURES: Feature[] = [
   {
     icon: Layers,
-    title: '8 Bagian Bertahap',
+    title: `${totalSections} Bagian Bertahap`,
     caption: 'Belajar pelan-pelan dari paling dasar.',
   },
   {
@@ -28,7 +31,7 @@ const FEATURES: Feature[] = [
 /** 3 kartu putih yang menumpang setengah di batas bawah hero. */
 export default function FeatureCards() {
   return (
-    <div className="relative z-10 mx-auto -mt-16 grid max-w-5xl gap-4 px-4 sm:-mt-20 sm:grid-cols-3 sm:px-6">
+    <Container className="relative z-10 -mt-16 grid gap-4 sm:-mt-20 sm:grid-cols-3">
       {FEATURES.map(({ icon: Icon, title, caption }) => (
         <div
           key={title}
@@ -45,6 +48,6 @@ export default function FeatureCards() {
           </div>
         </div>
       ))}
-    </div>
+    </Container>
   )
 }

@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 2: Menyimpan Data & Hitungan Dasar.
  * Hanya memakai perintah dari Bagian 1 dan bagian ini (belum ada if atau loop).
  */
-export const section02Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '2.1': {
     summary:
       'Variabel adalah kotak bernama untuk menyimpan data. Isinya bisa diganti kapan saja saat program berjalan.',
@@ -594,4 +594,44 @@ export const section02Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 2: Menyimpan Data & Hitungan Dasar. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 2,
+  title: 'Menyimpan Data & Hitungan Dasar',
+  summary: 'Belajar membuat tempat simpan data, minta input, dan berhitung.',
+  lessons: [
+    {
+      id: '2.1',
+      slug: '2-1-variabel',
+      title: 'Variabel',
+      keywords: ['variable', 'tempat simpan'],
+    },
+    {
+      id: '2.2',
+      slug: '2-2-jenis-data',
+      title: 'Jenis-Jenis Data',
+      keywords: ['int', 'double', 'char', 'bool', 'string', 'tipe data'],
+    },
+    {
+      id: '2.3',
+      slug: '2-3-konstanta',
+      title: 'Data Tetap (const)',
+      keywords: ['const', 'konstanta', 'tetap'],
+    },
+    {
+      id: '2.4',
+      slug: '2-4-input-keyboard',
+      title: 'Menerima Input dari Keyboard',
+      keywords: ['cin', 'getline', 'input'],
+    },
+    {
+      id: '2.5',
+      slug: '2-5-hitungan-matematika',
+      title: 'Hitungan Matematika',
+      keywords: ['matematika', 'modulo', 'sisa bagi', 'operator'],
+    },
+  ],
+  content,
 }

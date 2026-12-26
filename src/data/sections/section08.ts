@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 8: Dasar Class & Object (OOP).
  * Hanya memakai perintah Bagian 1-7 ditambah class, method, public/private, dan constructor.
  */
-export const section08Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '8.1': {
     summary:
       'class adalah cetakan, sedangkan object adalah hasil jadinya yang benar-benar dipakai. Satu class bisa membuat banyak object dengan isi berbeda.',
@@ -570,4 +570,38 @@ export const section08Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 8: Dasar Class & Object (OOP). Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 8,
+  title: 'Dasar Class & Object (OOP)',
+  summary: 'Mengenal cara penulisan C++ modern untuk bikin kode besar lebih teratur.',
+  lessons: [
+    {
+      id: '8.1',
+      slug: '8-1-class-object',
+      title: 'Apa itu class dan object?',
+      keywords: ['class', 'object', 'oop', 'cetakan'],
+    },
+    {
+      id: '8.2',
+      slug: '8-2-data-dan-fungsi-class',
+      title: 'Data & Fungsi di Dalam class',
+      keywords: ['method', 'atribut', 'class'],
+    },
+    {
+      id: '8.3',
+      slug: '8-3-public-private',
+      title: 'Akses public dan private',
+      keywords: ['public', 'private', 'akses', 'enkapsulasi'],
+    },
+    {
+      id: '8.4',
+      slug: '8-4-constructor',
+      title: 'Constructor',
+      keywords: ['constructor', 'inisialisasi'],
+    },
+  ],
+  content,
 }

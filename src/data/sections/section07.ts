@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 7: Mengenal Memori & Membuat Tipe Data Sendiri.
  * Hanya memakai perintah Bagian 1-6 ditambah reference, pointer, struct, dan enum.
  */
-export const section07Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '7.1': {
     summary:
       'Setiap variabel disimpan di satu tempat di memori yang punya alamat. Reference (nama lain) memakai alamat yang sama, jadi mengubah reference sama dengan mengubah variabel aslinya.',
@@ -550,4 +550,38 @@ export const section07Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 7: Mengenal Memori & Membuat Tipe Data Sendiri. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 7,
+  title: 'Mengenal Memori & Membuat Tipe Data Sendiri',
+  summary: 'Mengerti letak data di memori dan menggabungkan beberapa data jadi satu.',
+  lessons: [
+    {
+      id: '7.1',
+      slug: '7-1-alamat-memori',
+      title: 'Alamat Memori & Reference',
+      keywords: ['memori', 'alamat', 'reference', 'ampersand'],
+    },
+    {
+      id: '7.2',
+      slug: '7-2-pointer',
+      title: 'Kenalan dengan Pointer',
+      keywords: ['pointer', 'bintang', 'alamat'],
+    },
+    {
+      id: '7.3',
+      slug: '7-3-struct',
+      title: 'struct',
+      keywords: ['struct', 'paket data', 'siswa'],
+    },
+    {
+      id: '7.4',
+      slug: '7-4-enum',
+      title: 'enum',
+      keywords: ['enum', 'pilihan tetap'],
+    },
+  ],
+  content,
 }

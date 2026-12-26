@@ -1,11 +1,11 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 1: Kenalan & Program Pertama.
  * Aturan isi: paragraf maksimal 2 kalimat, tiap codeLines punya catatan 1 kalimat,
  * dan tidak memakai perintah yang belum dibahas (if, loop, variabel).
  */
-export const section01Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '1.1': {
     summary:
       'C++ adalah bahasa untuk memberi perintah ke komputer. Kode yang kita tulis diubah dulu oleh compiler menjadi program yang bisa dijalankan.',
@@ -408,4 +408,38 @@ export const section01Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 1: Kenalan & Program Pertama. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 1,
+  title: 'Kenalan & Program Pertama',
+  summary: 'Mengerti cara kerja C++ dan bisa menampilkan tulisan di layar.',
+  lessons: [
+    {
+      id: '1.1',
+      slug: '1-1-apa-itu-cpp',
+      title: 'Apa itu C++ & Compiler?',
+      keywords: ['compiler', 'pengertian'],
+    },
+    {
+      id: '1.2',
+      slug: '1-2-kerangka-program',
+      title: 'Kerangka Wajib Program C++',
+      keywords: ['include', 'iostream', 'main', 'int main'],
+    },
+    {
+      id: '1.3',
+      slug: '1-3-menampilkan-teks',
+      title: 'Menampilkan Teks ke Layar',
+      keywords: ['cout', 'std', 'endl', 'pindah baris', 'print'],
+    },
+    {
+      id: '1.4',
+      slug: '1-4-komentar',
+      title: 'Menulis Catatan di Kode',
+      keywords: ['komentar', 'comment', 'catatan'],
+    },
+  ],
+  content,
 }

@@ -4,6 +4,7 @@ import Navbar from './components/layout/Navbar'
 import CheatSheetPage from './pages/CheatSheetPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
+import { routes } from './routes'
 
 /** Scroll ke anchor (#peta-bagian) setelah pindah halaman. */
 function ScrollToHash() {
@@ -28,9 +29,9 @@ export default function App() {
       <Navbar />
       <main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/materi/:slug" element={<LessonPage />} />
-          <Route path="/ringkasan" element={<CheatSheetPage />} />
+          <Route path={routes.home} element={<HomePage />} />
+          <Route path={routes.patterns.materi} element={<LessonPage />} />
+          <Route path={routes.patterns.ringkasan} element={<CheatSheetPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

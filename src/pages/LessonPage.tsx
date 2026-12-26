@@ -14,10 +14,12 @@ import FixBugExerciseView from '../components/exercises/FixBugExercise'
 import MiniCodeExerciseView from '../components/exercises/MiniCodeExercise'
 import PredictOutputExerciseView from '../components/exercises/PredictOutputExercise'
 import CodeBlock from '../components/lesson/CodeBlock'
-import LessonSidebar from '../components/layout/LessonSidebar'
-import { allLessons, findLessonBySlug } from '../data/sections/catalog'
+import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
+import { findLessonBySlug, lessonNeighbors } from '../data/sections/catalog'
 import type { CatalogLesson } from '../data/sections/catalog'
+import { useMediaQuery, WIDE_SCREEN_QUERY } from '../hooks/useMediaQuery'
 import { progressStore, useProgress } from '../hooks/useProgress'
+import { routes } from '../routes'
 import type { Exercise } from '../types/curriculum'
 
 function ExerciseView({
@@ -46,6 +48,7 @@ export default function LessonPage() {
   const navigate = useNavigate()
   const lesson = slug ? findLessonBySlug(slug) : undefined
   const { isCompleted } = useProgress()
+  const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [tab, setTab] = useState(0)
   const [solved, setSolved] = useState<Record<string, boolean>>({})
@@ -53,15 +56,11 @@ export default function LessonPage() {
   // Di HP daftar materi mulai tertutup; di layar lebar mulai terbuka.
   // Ikut menyesuaikan kalau jendela diubah ukurannya.
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
-    const sync = () => setSidebarOpen(query.matches)
-    sync()
-    query.addEventListener('change', sync)
-    return () => query.removeEventListener('change', sync)
-  }, [])
+    setSidebarOpen(isWideScreen)
+  }, [isWideScreen])
 
   // Laci daftar materi di HP: tombol Esc menutup, dan halaman di belakang dikunci.
-  const isDrawer = sidebarOpen && !isWideScreen()
+  const isDrawer = sidebarOpen && !isWideScreen
   useEffect(() => {
     if (!isDrawer) return
     const onKey = (event: KeyboardEvent) => {
@@ -76,12 +75,9 @@ export default function LessonPage() {
     }
   }, [isDrawer])
 
-  const index = lesson
-    ? allLessons.findIndex((item) => item.id === lesson.id)
-    : -1
-  const prevLesson = index > 0 ? allLessons[index - 1] : undefined
-  const nextLesson =
-    index >= 0 && index < allLessons.length - 1 ? allLessons[index + 1] : undefined
+  const { prev: prevLesson, next: nextLesson } = lesson
+    ? lessonNeighbors(lesson.id)
+    : {}
 
   // Catat materi terakhir yang dibuka.
   useEffect(() => {
@@ -98,13 +94,13 @@ export default function LessonPage() {
   const hasContent = Boolean(lesson?.summary || lesson?.codeLines?.length)
 
   const closeSidebar = () => {
-    if (window.innerWidth < 1024) setSidebarOpen(false)
+    if (!isWideScreen) setSidebarOpen(false)
   }
 
   const finishAndNext = () => {
     if (!lesson) return
     progressStore.markComplete(lesson.id)
-    navigate(nextLesson ? `/materi/${nextLesson.slug}` : '/')
+    navigate(nextLesson ? routes.materi(nextLesson.slug) : routes.home)
   }
 
   return (
@@ -115,15 +111,15 @@ export default function LessonPage() {
         onClose={closeSidebar}
       />
 
-      <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
+      <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 xl:px-10">
+        <div className="w-full">
           {/* Baris atas: tombol daftar materi + breadcrumb */}
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen((open) => !open)}
               aria-expanded={sidebarOpen}
-              aria-controls="daftar-materi"
+              aria-controls={SIDEBAR_ID}
               className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-hero-to/60 hover:bg-blue-soft"
             >
               {sidebarOpen ? (
@@ -141,7 +137,7 @@ export default function LessonPage() {
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted"
             >
-              <Link to="/" className="hover:text-blue-ink">
+              <Link to={routes.home} className="hover:text-blue-ink">
                 Beranda
               </Link>
               {lesson && (
@@ -166,7 +162,7 @@ export default function LessonPage() {
                 Coba cari lewat tombol pencarian di atas.
               </p>
               <Link
-                to="/"
+                to={routes.home}
                 className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-ink hover:bg-accent-hover"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -310,7 +306,7 @@ export default function LessonPage() {
                   >
                     {prevLesson ? (
                       <Link
-                        to={`/materi/${prevLesson.slug}`}
+                        to={routes.materi(prevLesson.slug)}
                         className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-ink"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -344,12 +340,7 @@ export default function LessonPage() {
   )
 }
 
-/** Apakah layar selebar desktop (>= 1024px)? Dipakai untuk bedakan laci HP vs panel samping. */
-function isWideScreen() {
-  return window.matchMedia('(min-width: 1024px)').matches
-}
-
-/** Materi yang belum ditulis (bagian 3-8 menunggu fase berikutnya). */
+/** Materi yang belum punya isi (summary/kode kosong). */
 function EmptyLesson({
   lesson,
   nextLesson,
@@ -370,7 +361,7 @@ function EmptyLesson({
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <Link
-          to="/"
+          to={routes.home}
           className="inline-flex items-center gap-2 rounded-xl bg-blue-soft px-4 py-2.5 text-sm font-semibold text-blue-ink transition-colors hover:bg-blue-soft/70"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -378,7 +369,7 @@ function EmptyLesson({
         </Link>
         {nextLesson && (
           <Link
-            to={`/materi/${nextLesson.slug}`}
+            to={routes.materi(nextLesson.slug)}
             className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover"
           >
             Materi Berikutnya

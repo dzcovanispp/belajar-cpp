@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 6: Menyimpan Banyak Data Sekaligus.
  * Hanya memakai perintah Bagian 1-5 ditambah array, std::vector, dan std::string.
  */
-export const section06Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '6.1': {
     summary:
       'Array menyimpan banyak data bertipe sama dalam satu nama, dan ukurannya tetap. Isinya diakses dengan nomor indeks yang dimulai dari 0.',
@@ -567,4 +567,38 @@ export const section06Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 6: Menyimpan Banyak Data Sekaligus. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 6,
+  title: 'Menyimpan Banyak Data Sekaligus',
+  summary: 'Menyimpan daftar angka atau teks tanpa membuat banyak variabel.',
+  lessons: [
+    {
+      id: '6.1',
+      slug: '6-1-array',
+      title: 'Array Dasar',
+      keywords: ['array', 'daftar', 'indeks'],
+    },
+    {
+      id: '6.2',
+      slug: '6-2-vector',
+      title: 'std::vector',
+      keywords: ['vector', 'dinamis', 'push_back'],
+    },
+    {
+      id: '6.3',
+      slug: '6-3-range-for',
+      title: 'Membaca Semua Isi Daftar dengan Cepat',
+      keywords: ['range', 'for each', 'foreach'],
+    },
+    {
+      id: '6.4',
+      slug: '6-4-string',
+      title: 'Mengolah Teks std::string',
+      keywords: ['string', 'teks', 'length', 'substr'],
+    },
+  ],
+  content,
 }

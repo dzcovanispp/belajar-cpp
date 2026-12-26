@@ -1,45 +1,45 @@
 import { useState } from 'react'
-import {
-  BookOpen,
-  FileCode2,
-  Home,
-  LayoutGrid,
-  PlayCircle,
-  Search,
-} from 'lucide-react'
+import { FileCode2, Home, LayoutGrid, PlayCircle, Search } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { firstUnfinishedLesson } from '../../data/sections/catalog'
+import { APP } from '../../config'
+import { resumeLesson } from '../../data/sections/catalog'
 import { useProgress } from '../../hooks/useProgress'
+import { routes } from '../../routes'
+import Container from './Container'
 import QuickSearch from './QuickSearch'
 
 export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false)
   const location = useLocation()
-  const { completed, lastLessonId } = useProgress()
-  const nextLesson = firstUnfinishedLesson(completed)
-  const hasProgress = completed.length > 0 || lastLessonId !== null
+  const { completed, lastLessonId, hasProgress } = useProgress()
+  const nextLesson = resumeLesson(completed, lastLessonId)
   const ctaLabel = hasProgress ? 'Lanjut Belajar' : 'Mulai Belajar'
-  const onHome = location.pathname === '/'
+  const ctaTo = routes.materi(nextLesson.slug)
+  const onHome = location.pathname === routes.home
+  const onRingkasan = location.pathname === routes.ringkasan
 
-  const linkBase =
-    'rounded-xl px-3 py-2 text-sm font-medium transition-colors'
+  const linkBase = 'rounded-xl px-3 py-2 text-sm font-medium transition-colors'
   const linkIdle = 'text-ink-muted hover:bg-blue-soft hover:text-blue-ink'
   const linkActive = 'bg-blue-soft text-blue-ink'
 
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+        <Container className="flex h-16 items-center gap-2 sm:gap-3">
           <Link
-            to="/"
+            to={routes.home}
             className="flex shrink-0 items-center gap-2 text-ink"
-            aria-label="Belajar C++ — kembali ke Beranda"
+            aria-label={`${APP.name} — kembali ke Beranda`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-hero-from text-white">
-              <BookOpen className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <img
+              src={APP.logo}
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 shrink-0 object-contain"
+            />
             <span className="hidden text-base font-bold sm:block">
-              Belajar C++
+              {APP.name}
             </span>
           </Link>
 
@@ -48,22 +48,17 @@ export default function Navbar() {
             className="ml-auto hidden items-center gap-1 md:flex"
           >
             <Link
-              to="/"
+              to={routes.home}
               className={`${linkBase} ${onHome ? linkActive : linkIdle}`}
             >
               Beranda
             </Link>
-            <Link
-              to="/#peta-bagian"
-              className={`${linkBase} ${linkIdle}`}
-            >
+            <Link to={routes.petaBagian} className={`${linkBase} ${linkIdle}`}>
               Daftar Materi
             </Link>
             <Link
-              to="/ringkasan"
-              className={`${linkBase} ${
-                location.pathname === '/ringkasan' ? linkActive : linkIdle
-              }`}
+              to={routes.ringkasan}
+              className={`${linkBase} ${onRingkasan ? linkActive : linkIdle}`}
             >
               Ringkasan Sintaks
             </Link>
@@ -75,21 +70,21 @@ export default function Navbar() {
             className="ml-auto flex items-center gap-0.5 md:hidden"
           >
             <Link
-              to="/"
+              to={routes.home}
               aria-label="Beranda"
               className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
             >
               <Home className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
-              to="/#peta-bagian"
+              to={routes.petaBagian}
               aria-label="Daftar Materi"
               className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
-              to="/ringkasan"
+              to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
               className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
             >
@@ -108,14 +103,14 @@ export default function Navbar() {
           </button>
 
           <Link
-            to={`/materi/${nextLesson.slug}`}
+            to={ctaTo}
             className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:px-4"
           >
             <PlayCircle className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{ctaLabel}</span>
             <span className="sm:hidden">Belajar</span>
           </Link>
-        </div>
+        </Container>
       </header>
 
       <QuickSearch open={searchOpen} onClose={() => setSearchOpen(false)} />

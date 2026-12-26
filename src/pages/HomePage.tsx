@@ -1,47 +1,42 @@
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import Container from '../components/layout/Container'
 import FeatureCards from '../components/home/FeatureCards'
 import HeroBanner from '../components/home/HeroBanner'
 import {
-  allLessons,
-  firstUnfinishedLesson,
+  countCompletedLessons,
+  resumeLesson,
   sections,
   totalLessons,
+  totalSections,
 } from '../data/sections/catalog'
 import { useProgress } from '../hooks/useProgress'
+import { routes } from '../routes'
 
 export default function HomePage() {
-  const { completed, lastLessonId } = useProgress()
-  const doneCount = completed.filter((id) =>
-    sections.some((section) => section.lessons.some((lesson) => lesson.id === id)),
-  ).length
+  const { completed, lastLessonId, hasProgress } = useProgress()
+  const doneCount = countCompletedLessons(completed)
   const percent =
     totalLessons === 0 ? 0 : Math.round((doneCount / totalLessons) * 100)
 
   // Hero cuma bilang "Lanjut: ..." kalau memang sudah ada progres.
   // Pemula total tetap melihat "Mulai Belajar".
-  const hasProgress = completed.length > 0 || lastLessonId !== null
-  const lastLesson = lastLessonId
-    ? allLessons.find((lesson) => lesson.id === lastLessonId)
-    : undefined
-  const nextLesson = hasProgress
-    ? (lastLesson ?? firstUnfinishedLesson(completed))
-    : null
+  const nextLesson = resumeLesson(completed, lastLessonId)
 
   return (
     <div>
-      <HeroBanner nextLesson={nextLesson} />
+      <HeroBanner targetLesson={nextLesson} hasProgress={hasProgress} />
 
       <FeatureCards />
 
-      <section
-        id="peta-bagian"
-        className="mx-auto max-w-5xl scroll-mt-20 px-4 pb-16 pt-10 sm:px-6 sm:pt-14"
+      <Container
+        id={routes.petaAnchorId}
+        className="scroll-mt-20 pb-16 pt-10 sm:pt-14"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-xl font-bold text-ink sm:text-2xl">
-              Peta 8 Bagian Belajar
+              Peta {totalSections} Bagian Belajar
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
               Semua bagian bisa dibuka kapan saja.
@@ -68,19 +63,19 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {sections.map((section) => {
             const done = section.lessons.filter((lesson) =>
               completed.includes(lesson.id),
             ).length
             const total = section.lessons.length
-            const finished = done === total
+            const finished = total > 0 && done === total
             const first = section.lessons[0]
 
             return (
               <Link
                 key={section.id}
-                to={`/materi/${first.slug}`}
+                to={first ? routes.materi(first.slug) : routes.home}
                 className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-hero-to/60"
               >
                 <div className="flex items-start gap-3">
@@ -97,7 +92,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3">
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
                       finished ? 'text-blue-ink' : 'text-ink-muted'
@@ -117,7 +112,7 @@ export default function HomePage() {
             )
           })}
         </div>
-      </section>
+      </Container>
     </div>
   )
 }

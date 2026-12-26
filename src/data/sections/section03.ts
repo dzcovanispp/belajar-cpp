@@ -1,10 +1,10 @@
-import type { Lesson } from '../../types/curriculum'
+import type { LessonContent, SectionModule } from '../../types/curriculum'
 
 /**
  * Bagian 3: Membuat Program Bisa Memilih (Percabangan).
  * Hanya memakai perintah dari Bagian 1-2 dan bagian ini (if, switch, perbandingan).
  */
-export const section03Lessons: Partial<Record<string, Partial<Lesson>>> = {
+const content: Record<string, LessonContent> = {
   '3.1': {
     summary:
       'Perbandingan menghasilkan nilai benar (true) atau salah (false). Hasil inilah yang dipakai program untuk memilih jalur.',
@@ -539,4 +539,38 @@ export const section03Lessons: Partial<Record<string, Partial<Lesson>>> = {
       },
     ],
   },
+}
+
+/** Bagian 3: Membuat Program Bisa Memilih. Metadata + isi materi ada di satu file ini. */
+export const section: SectionModule = {
+  id: 3,
+  title: 'Membuat Program Bisa Memilih',
+  summary: 'Mengatur program agar melakukan hal berbeda sesuai kondisi.',
+  lessons: [
+    {
+      id: '3.1',
+      slug: '3-1-membandingkan-nilai',
+      title: 'Membandingkan Nilai',
+      keywords: ['perbandingan', 'sama dengan', 'operator'],
+    },
+    {
+      id: '3.2',
+      slug: '3-2-menggabungkan-kondisi',
+      title: 'Menggabungkan Kondisi',
+      keywords: ['dan', 'atau', 'bukan', 'logika'],
+    },
+    {
+      id: '3.3',
+      slug: '3-3-percabangan-if',
+      title: 'Percabangan if, else if, dan else',
+      keywords: ['if', 'else', 'kondisi'],
+    },
+    {
+      id: '3.4',
+      slug: '3-4-switch-case',
+      title: 'Pilihan Cepat dengan switch-case',
+      keywords: ['switch', 'case', 'pilihan'],
+    },
+  ],
+  content,
 }

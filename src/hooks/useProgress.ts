@@ -96,6 +96,8 @@ export interface ProgressApi {
   lastLessonId: string | null
   isCompleted: (lessonId: string) => boolean
   completedCount: number
+  /** Ada progres tersimpan (pernah selesai atau pernah membuka materi). */
+  hasProgress: boolean
 }
 
 export function useProgress(): ProgressApi {
@@ -106,5 +108,7 @@ export function useProgress(): ProgressApi {
     lastLessonId: snapshot.lastLessonId,
     isCompleted: (lessonId: string) => snapshot.completed.includes(lessonId),
     completedCount: snapshot.completed.length,
+    hasProgress:
+      snapshot.completed.length > 0 || snapshot.lastLessonId !== null,
   }
 }

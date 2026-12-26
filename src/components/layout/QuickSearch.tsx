@@ -3,6 +3,7 @@ import { BookOpen, Search, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { allLessons } from '../../data/sections/catalog'
 import type { CatalogLesson } from '../../data/sections/catalog'
+import { routes } from '../../routes'
 
 interface QuickSearchProps {
   open: boolean
@@ -81,7 +82,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
   if (!open) return null
 
   const go = (lesson: CatalogLesson) => {
-    navigate(`/materi/${lesson.slug}`)
+    navigate(routes.materi(lesson.slug))
     onClose()
   }
 

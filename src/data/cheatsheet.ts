@@ -7,7 +7,6 @@ export interface CheatItem {
 
 export interface CheatGroup {
   sectionId: number
-  title: string
   items: CheatItem[]
 }
 
@@ -17,7 +16,6 @@ export interface CheatGroup {
 export const cheatSheet: CheatGroup[] = [
   {
     sectionId: 1,
-    title: 'Kenalan & Program Pertama',
     items: [
       {
         code: '#include <iostream>',
@@ -55,7 +53,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 2,
-    title: 'Menyimpan Data & Hitungan Dasar',
     items: [
       {
         code: 'int umur = 17;',
@@ -109,7 +106,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 3,
-    title: 'Membuat Program Bisa Memilih',
     items: [
       {
         code: 'a == b   a != b',
@@ -159,7 +155,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 4,
-    title: 'Mengulang Perintah Otomatis (Loop)',
     items: [
       {
         code: 'for (int i = 1; i <= 5; i++) {',
@@ -197,7 +192,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 5,
-    title: 'Memecah Kode Jadi Fungsi',
     items: [
       {
         code: 'void sapa() {\n    ...\n}',
@@ -235,7 +229,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 6,
-    title: 'Menyimpan Banyak Data Sekaligus',
     items: [
       {
         code: 'int nilai[3] = {70, 85, 90};',
@@ -293,7 +286,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 7,
-    title: 'Mengenal Memori & Membuat Tipe Data Sendiri',
     items: [
       {
         code: 'int umur = 17;',
@@ -343,7 +335,6 @@ export const cheatSheet: CheatGroup[] = [
   },
   {
     sectionId: 8,
-    title: 'Dasar Class & Object (OOP)',
     items: [
       {
         code: 'class Kotak {\n    ...\n};',

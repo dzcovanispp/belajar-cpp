@@ -70,12 +70,8 @@ export type Exercise =
 
 export type ExerciseKind = Exercise['kind']
 
-export interface Lesson {
-  /** Contoh: "1.2" */
-  id: string
-  /** Alamat di URL, contoh: "1-2-kerangka-program" */
-  slug: string
-  title: string
+/** Isi lengkap satu materi (bagian yang boleh kosong saat belum ditulis). */
+export interface LessonContent {
   /** Inti materi, maksimal 2 kalimat. */
   summary?: string
   /** Kata kunci tambahan untuk pencarian cepat. */
@@ -85,6 +81,28 @@ export interface Lesson {
   /** Jebakan umum, maksimal 2 poin. */
   cautions?: string[]
   exercises?: Exercise[]
+}
+
+/** Kerangka satu materi: identitas + isi (boleh belum ada). */
+export interface Lesson extends LessonContent {
+  /** Contoh: "1.2" */
+  id: string
+  /** Alamat di URL, contoh: "1-2-kerangka-program" */
+  slug: string
+  title: string
+}
+
+/** Bahan satu bagian yang ditulis di sectionXX.ts (satu file = satu bagian). */
+export interface SectionModule {
+  /** Nomor bagian, contoh: 1 */
+  id: number
+  title: string
+  /** Satu kalimat ringkas isi bagian. */
+  summary: string
+  /** Daftar materi bagian ini. */
+  lessons: Array<Pick<Lesson, 'id' | 'slug' | 'title' | 'keywords'>>
+  /** Isi lengkap tiap materi, dikunci dengan id materi. */
+  content: Record<string, LessonContent | undefined>
 }
 
 export interface Section {
