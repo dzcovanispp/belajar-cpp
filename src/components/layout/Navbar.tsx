@@ -1,7 +1,14 @@
 import { useCallback, useState } from 'react'
-import { FileCode2, Home, LayoutGrid, PlayCircle, Search } from 'lucide-react'
+import {
+  ArrowLeft,
+  FileCode2,
+  Home,
+  LayoutGrid,
+  PlayCircle,
+  Search,
+} from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
-import { APP } from '../../config'
+import { APP, PORTAL } from '../../config'
 import {
   isCourseComplete,
   resumeLesson,
@@ -34,7 +41,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
-        <Container className="flex h-16 items-center gap-2 sm:gap-3">
+        <Container className="flex h-16 items-center gap-1 sm:gap-1.5 lg:gap-2">
           <Link
             to={routes.home}
             className="flex shrink-0 items-center gap-2 text-ink"
@@ -52,9 +59,20 @@ export default function Navbar() {
             </span>
           </Link>
 
+          {/* Kembali ke portal induk. href biasa, jadi terbuka di tab yang sama. */}
+          <a
+            href={PORTAL.url}
+            aria-label={`Kembali ke ${PORTAL.label}`}
+            title={`Kembali ke ${PORTAL.label}`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition-colors hover:border-blue-mid hover:bg-blue-soft hover:text-blue-dark min-[360px]:h-10 min-[360px]:w-10 sm:h-auto sm:w-auto sm:gap-1 sm:px-3 sm:py-2 sm:text-sm sm:font-medium"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{PORTAL.label}</span>
+          </a>
+
           <nav
             aria-label="Navigasi utama"
-            className="ml-auto hidden items-center gap-1 md:flex"
+            className="ml-auto hidden items-center gap-1 lg:flex"
           >
             <Link
               to={routes.home}
@@ -75,16 +93,16 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Navigasi versi HP */}
+          {/* Navigasi versi HP & tablet */}
           <nav
             aria-label="Navigasi utama versi HP"
-            className="ml-auto flex items-center gap-0.5 md:hidden"
+            className="ml-auto flex items-center gap-0.5 lg:hidden"
           >
             <Link
               to={routes.home}
               aria-label="Beranda"
               aria-current={onHome ? 'page' : undefined}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors min-[360px]:h-10 min-[360px]:w-10 ${
                 onHome
                   ? 'bg-blue-soft text-blue-dark'
                   : 'text-ink-muted hover:bg-blue-soft hover:text-blue-dark'
@@ -95,7 +113,7 @@ export default function Navbar() {
             <Link
               to={routes.petaBagian}
               aria-label="Daftar Materi"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark min-[360px]:h-10 min-[360px]:w-10"
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -103,7 +121,7 @@ export default function Navbar() {
               to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
               aria-current={onRingkasan ? 'page' : undefined}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors min-[360px]:h-10 min-[360px]:w-10 ${
                 onRingkasan
                   ? 'bg-blue-soft text-blue-dark'
                   : 'text-ink-muted hover:bg-blue-soft hover:text-blue-dark'
@@ -118,7 +136,7 @@ export default function Navbar() {
             onClick={() => setSearchOpen(true)}
             aria-label="Cari materi cepat"
             aria-haspopup="dialog"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark min-[360px]:h-10 min-[360px]:w-10"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -126,11 +144,13 @@ export default function Navbar() {
           <Link
             to={ctaTo}
             aria-label={ctaLabel}
-            className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-dark px-3 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover sm:px-4"
+            className="inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-dark px-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover min-[360px]:h-10 min-[360px]:min-w-10 sm:px-3 lg:px-4"
           >
             <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">{ctaLabel}</span>
-            <span className="sm:hidden max-[359px]:hidden">Belajar</span>
+            <span className="hidden min-[380px]:inline sm:hidden">
+              Belajar
+            </span>
           </Link>
         </Container>
       </header>
