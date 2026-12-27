@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '../components/layout/Container'
-import FeatureCards from '../components/home/FeatureCards'
+import InfoStrip from '../components/home/InfoStrip'
 import HeroBanner from '../components/home/HeroBanner'
 import ProgressTools from '../components/home/ProgressTools'
 import {
@@ -23,6 +24,13 @@ export default function HomePage() {
   const percent =
     totalLessons === 0 ? 0 : Math.round((doneCount / totalLessons) * 100)
 
+  // Bar progres diisi pelan dari 0 setelah halaman tampil (smooth fill).
+  const [fillPercent, setFillPercent] = useState(0)
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setFillPercent(percent))
+    return () => window.cancelAnimationFrame(frame)
+  }, [percent])
+
   // Hero cuma bilang "Lanjut: ..." kalau memang sudah ada progres.
   // Pemula total tetap melihat "Mulai Belajar".
   const nextLesson = resumeLesson(completed, lastLessonId)
@@ -36,11 +44,11 @@ export default function HomePage() {
         allDone={allDone}
       />
 
-      <FeatureCards />
+      <InfoStrip />
 
       <Container
         id={routes.petaAnchorId}
-        className="scroll-mt-20 pb-16 pt-10 sm:pt-14"
+        className="scroll-mt-20 pb-16 pt-8 sm:pt-10"
       >
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -65,8 +73,8 @@ export default function HomePage() {
               aria-label="Progres belajar keseluruhan"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-blue-dark to-blue-mid transition-all"
-                style={{ width: `${percent}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-blue-dark to-blue-mid transition-[width] duration-700 ease-out"
+                style={{ width: `${fillPercent}%` }}
               />
             </div>
             {allDone && (
@@ -84,7 +92,7 @@ export default function HomePage() {
         <ProgressTools />
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {sections.map((section) => {
+          {sections.map((section, index) => {
             const done = section.lessons.filter((lesson) =>
               completed.includes(lesson.id),
             ).length
@@ -96,7 +104,8 @@ export default function HomePage() {
               <Link
                 key={section.id}
                 to={first ? routes.materi(first.slug) : routes.home}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-blue-mid/60"
+                style={{ animationDelay: `${80 + index * 45}ms` }}
+                className="fade-up group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-mid hover:shadow-[0_14px_30px_-16px_rgba(30,41,59,0.35)]"
               >
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-base font-bold text-blue-dark">
@@ -125,7 +134,10 @@ export default function HomePage() {
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-xl bg-blue-soft px-3.5 py-2 text-sm font-semibold text-blue-dark transition-colors group-hover:bg-blue-dark group-hover:text-white">
                     Buka Bagian
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
               </Link>

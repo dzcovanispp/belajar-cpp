@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
+import QuickSearch from './components/layout/QuickSearch'
 import CheatSheetPage from './pages/CheatSheetPage'
 import HomePage from './pages/HomePage'
 import LessonPage from './pages/LessonPage'
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="*" element={<Navigate to={routes.home} replace />} />
         </Routes>
       </main>
+      <QuickSearch />
     </BrowserRouter>
   )
 }
