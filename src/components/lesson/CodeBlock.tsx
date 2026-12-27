@@ -93,7 +93,7 @@ export default function CodeBlock({
   }, [active])
 
   const pick = (index: number) => {
-    if (!interactive) return
+    if (!lines?.[index]?.note) return
     setActive((prev) => (prev === index ? null : index))
   }
 
@@ -124,7 +124,7 @@ export default function CodeBlock({
                   type="button"
                   onClick={() => pick(index)}
                   aria-expanded={isActive}
-                  className={`flex w-full items-baseline gap-3 px-4 py-0.5 text-left transition-colors ${
+                  className={`flex w-max min-w-full items-baseline gap-3 px-4 py-0.5 text-left transition-colors focus-visible:outline-white ${
                     isActive
                       ? 'bg-blue-mid/35'
                       : 'hover:bg-white/[0.06]'
@@ -140,7 +140,7 @@ export default function CodeBlock({
                   </code>
                 </button>
               ) : (
-                <div className="flex items-baseline gap-3 px-4 py-0.5">
+                <div className="flex w-max min-w-full items-baseline gap-3 px-4 py-0.5">
                   <LineNumber n={index + 1} active={false} />
                   <code className="whitespace-pre text-white/90">
                     {segments.map((seg, i) => (

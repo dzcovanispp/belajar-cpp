@@ -33,7 +33,7 @@ export default function ProgressTools() {
       <p className="text-xs text-ink-muted">
         Progres cuma tersimpan di browser ini.
       </p>
-      {message && (
+      {message && !hasProgress && (
         <p
           role="status"
           className="inline-flex items-center gap-1.5 text-xs text-blue-dark"

@@ -58,6 +58,7 @@ export default function Navbar() {
           >
             <Link
               to={routes.home}
+              aria-current={onHome ? 'page' : undefined}
               className={`${linkBase} ${onHome ? linkActive : linkIdle}`}
             >
               Beranda
@@ -67,6 +68,7 @@ export default function Navbar() {
             </Link>
             <Link
               to={routes.ringkasan}
+              aria-current={onRingkasan ? 'page' : undefined}
               className={`${linkBase} ${onRingkasan ? linkActive : linkIdle}`}
             >
               Ringkasan Sintaks
@@ -81,21 +83,31 @@ export default function Navbar() {
             <Link
               to={routes.home}
               aria-label="Beranda"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
+              aria-current={onHome ? 'page' : undefined}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                onHome
+                  ? 'bg-blue-soft text-blue-dark'
+                  : 'text-ink-muted hover:bg-blue-soft hover:text-blue-dark'
+              }`}
             >
               <Home className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to={routes.petaBagian}
               aria-label="Daftar Materi"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
+              aria-current={onRingkasan ? 'page' : undefined}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                onRingkasan
+                  ? 'bg-blue-soft text-blue-dark'
+                  : 'text-ink-muted hover:bg-blue-soft hover:text-blue-dark'
+              }`}
             >
               <FileCode2 className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -106,18 +118,19 @@ export default function Navbar() {
             onClick={() => setSearchOpen(true)}
             aria-label="Cari materi cepat"
             aria-haspopup="dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <Link
             to={ctaTo}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-dark px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover sm:px-4"
+            aria-label={ctaLabel}
+            className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-dark px-3 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover sm:px-4"
           >
-            <PlayCircle className="h-4 w-4" aria-hidden="true" />
+            <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">{ctaLabel}</span>
-            <span className="sm:hidden">Belajar</span>
+            <span className="sm:hidden max-[359px]:hidden">Belajar</span>
           </Link>
         </Container>
       </header>

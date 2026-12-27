@@ -9,23 +9,30 @@ import { routes } from './routes'
 /** Ambil elemen dari hash URL dengan aman; hash yang bukan id valid tidak boleh bikin crash. */
 function findTarget(hash: string): Element | null {
   try {
-    return document.querySelector(hash)
+    const id = decodeURIComponent(hash.replace(/^#/, ''))
+    return id ? document.getElementById(id) : null
   } catch {
     return null
   }
 }
 
-/** Scroll ke anchor (#peta-bagian) setelah pindah halaman. */
+/** Scroll ke anchor (#peta-bagian) setelah pindah halaman; tanpa anchor kembali ke atas. */
 function ScrollToHash() {
   const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' })
+    const target = hash ? findTarget(hash) : null
+    if (!target) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
-    const target = findTarget(hash)
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    target.scrollIntoView({
+      behavior: reduceMotion ? 'instant' : 'smooth',
+      block: 'start',
+    })
   }, [pathname, hash, key])
 
   return null

@@ -48,7 +48,21 @@ function save(next: ProgressState) {
   listeners.forEach((listener) => listener())
 }
 
+let listeningToTabs = false
+
+/** Samakan progres antar-tab: kalau tab lain mengubah localStorage, tab ini ikut segar. */
+function listenToOtherTabs() {
+  if (listeningToTabs || typeof window === 'undefined') return
+  listeningToTabs = true
+  window.addEventListener('storage', (event) => {
+    if (event.key !== STORAGE_KEY && event.key !== null) return
+    state = event.key === null ? EMPTY : load()
+    listeners.forEach((listener) => listener())
+  })
+}
+
 function subscribe(listener: () => void) {
+  listenToOtherTabs()
   listeners.add(listener)
   return () => listeners.delete(listener)
 }

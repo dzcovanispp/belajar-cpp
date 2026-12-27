@@ -4,6 +4,7 @@ import Container from '../components/layout/Container'
 import CodeBlock from '../components/lesson/CodeBlock'
 import { cheatSheet } from '../data/cheatsheet'
 import { sections } from '../data/sections/catalog'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 interface CheatGroupView {
   sectionId: number
@@ -49,6 +50,7 @@ function splitIntoColumns(groups: CheatGroupView[], columnCount: number) {
 }
 
 export default function CheatSheetPage() {
+  usePageTitle('Ringkasan Sintaks')
   const [query, setQuery] = useState('')
 
   // Judul bagian diambil dari katalog (satu sumber), bukan ditulis ulang di data contekan.

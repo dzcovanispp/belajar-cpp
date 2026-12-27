@@ -18,6 +18,7 @@ import LessonSidebar, { SIDEBAR_ID } from '../components/layout/LessonSidebar'
 import { findLessonBySlug, lessonNeighbors } from '../data/sections/catalog'
 import type { CatalogLesson } from '../data/sections/catalog'
 import { useMediaQuery, WIDE_SCREEN_QUERY } from '../hooks/useMediaQuery'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { progressStore, useProgress } from '../hooks/useProgress'
 import { routes } from '../routes'
 import type { CodeExample } from '../types/curriculum'
@@ -70,9 +71,14 @@ export default function LessonPage() {
   const lesson = slug ? findLessonBySlug(slug) : undefined
   const { isCompleted } = useProgress()
   const isWideScreen = useMediaQuery(WIDE_SCREEN_QUERY)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
   // Di HP daftar materi mulai tertutup; di layar lebar mulai terbuka.
+  const [sidebarOpen, setSidebarOpen] = useState(isWideScreen)
+
+  usePageTitle(
+    lesson ? `${lesson.id} ${lesson.title}` : 'Materi tidak ditemukan',
+  )
+
+  // Ikut berubah saat jendela diubah ukurannya (HP <-> desktop).
   useEffect(() => {
     setSidebarOpen(isWideScreen)
   }, [isWideScreen])
@@ -119,11 +125,21 @@ export default function LessonPage() {
     navigate(nextLesson ? routes.materi(nextLesson.slug) : routes.home)
   }
 
+  // Label tombol bawah mengikuti tujuan sebenarnya: materi berikutnya atau Beranda.
+  const bottomLabel = nextLesson
+    ? isCompleted(lesson?.id ?? '')
+      ? 'Lanjut'
+      : 'Tandai Selesai & Lanjut'
+    : isCompleted(lesson?.id ?? '')
+      ? 'Kembali ke Beranda'
+      : 'Tandai Selesai'
+
   return (
     <div className="flex">
       <LessonSidebar
         currentLessonId={lesson?.id}
         open={sidebarOpen}
+        drawer={isDrawer}
         onClose={closeSidebar}
       />
 
@@ -135,7 +151,7 @@ export default function LessonPage() {
               type="button"
               onClick={() => setSidebarOpen((open) => !open)}
               aria-expanded={sidebarOpen}
-              aria-controls={SIDEBAR_ID}
+              aria-controls={sidebarOpen ? SIDEBAR_ID : undefined}
               className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-blue-mid/60 hover:bg-blue-soft"
             >
               {sidebarOpen ? (
@@ -339,8 +355,14 @@ export default function LessonPage() {
                   onClick={finishAndNext}
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-dark px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover"
                 >
-                  {isCompleted(lesson.id) ? 'Lanjut' : 'Tandai Selesai & Lanjut'}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  {bottomLabel}
+                  {nextLesson ? (
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  ) : isCompleted(lesson.id) ? (
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </button>
               </nav>
             </>

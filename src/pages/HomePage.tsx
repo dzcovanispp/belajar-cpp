@@ -13,9 +13,11 @@ import {
   totalSections,
 } from '../data/sections/catalog'
 import { useProgress } from '../hooks/useProgress'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { routes } from '../routes'
 
 export default function HomePage() {
+  usePageTitle()
   const { completed, lastLessonId, hasProgress } = useProgress()
   const doneCount = countCompletedLessons(completed)
   const percent =

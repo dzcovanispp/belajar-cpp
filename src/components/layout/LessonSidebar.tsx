@@ -1,19 +1,21 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { BookOpen, ChevronDown, CheckCircle2, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { sections } from '../../data/sections/catalog'
 import { useProgress } from '../../hooks/useProgress'
 import { routes } from '../../routes'
 
-/** Dipakai item di dalam sidebar untuk menutup laci di HP setelah klik materi. */
 /** Id elemen daftar materi; dipakai tombol di LessonPage lewat aria-controls. */
 export const SIDEBAR_ID = 'daftar-materi'
 
+/** Dipakai item di dalam sidebar untuk menutup laci di HP setelah klik materi. */
 const SidebarCloseContext = createContext<() => void>(() => {})
 
 interface LessonSidebarProps {
   currentLessonId?: string
   open: boolean
+  /** true saat tampil sebagai laci yang menutupi halaman (layar HP). */
+  drawer: boolean
   onClose: () => void
 }
 
@@ -25,9 +27,11 @@ interface LessonSidebarProps {
 export default function LessonSidebar({
   currentLessonId,
   open,
+  drawer,
   onClose,
 }: LessonSidebarProps) {
   const { completed } = useProgress()
+  const asideRef = useRef<HTMLElement>(null)
   const [expanded, setExpanded] = useState<number | null>(() => {
     const current = sections.find((section) =>
       section.lessons.some((lesson) => lesson.id === currentLessonId),
@@ -43,6 +47,38 @@ export default function LessonSidebar({
     if (current) setExpanded(current.id)
   }, [currentLessonId])
 
+  // Laci di HP: fokus masuk ke laci, Tab berputar di dalamnya, lalu kembali saat ditutup.
+  useEffect(() => {
+    if (!open || !drawer) return
+    const aside = asideRef.current
+    if (!aside) return
+    const previousFocus = document.activeElement as HTMLElement | null
+    const focusables = () =>
+      aside.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+
+    focusables()[0]?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return
+      const items = focusables()
+      if (items.length === 0) return
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      previousFocus?.focus()
+    }
+  }, [open, drawer])
+
   if (!open) return null
 
   return (
@@ -55,8 +91,11 @@ export default function LessonSidebar({
       />
 
       <aside
+        ref={asideRef}
         id={SIDEBAR_ID}
         aria-label="Daftar materi"
+        role={drawer ? 'dialog' : undefined}
+        aria-modal={drawer ? true : undefined}
         className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col border-r border-line bg-surface lg:sticky lg:top-16 lg:z-10 lg:h-[calc(100vh-4rem)] lg:w-64 lg:max-w-none lg:shrink-0"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
