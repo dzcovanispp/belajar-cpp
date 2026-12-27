@@ -25,7 +25,7 @@ export default function ProgressTools() {
         type="button"
         onClick={resetProgress}
         disabled={!hasProgress}
-        className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink-muted transition-colors hover:border-orange-ink/40 hover:bg-orange-soft hover:text-orange-deep disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink-muted transition-colors hover:border-blue-mid/40 hover:bg-blue-soft hover:text-blue-dark disabled:cursor-not-allowed disabled:opacity-50"
       >
         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         Reset Progres
@@ -36,7 +36,7 @@ export default function ProgressTools() {
       {message && (
         <p
           role="status"
-          className="inline-flex items-center gap-1.5 text-xs text-blue-ink"
+          className="inline-flex items-center gap-1.5 text-xs text-blue-dark"
         >
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           {message}

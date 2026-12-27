@@ -133,7 +133,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
             type="button"
             onClick={onClose}
             aria-label="Tutup pencarian"
-            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-ink"
+            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -152,7 +152,7 @@ export default function QuickSearch({ open, onClose }: QuickSearchProps) {
                   onClick={() => go(lesson)}
                   className="flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-blue-soft"
                 >
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-semibold text-blue-ink">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-semibold text-blue-dark">
                     {lesson.id}
                   </span>
                   <span className="min-w-0">

@@ -1,4 +1,4 @@
-/* Tema: Biru–Putih–Oranye lembut. Semua warna diambil dari AGENTS.md. */
+/* Tema: Biru tua–Biru sedang–Biru muda–Putih lembut. Semua warna diambil dari AGENTS.md. */
 @import "tailwindcss";
 
 @theme {
@@ -7,19 +7,15 @@
   --color-surface: #ffffff;
   --color-line: #e2e8f0;
 
-  /* Biru */
-  --color-hero-from: #3b6fd8;
-  --color-hero-to: #5e92ec;
-  --color-blue-soft: #eaf2ff;
-  --color-blue-ink: #2553a6;
+  /* Biru tua: teks penting, tombol utama, awal gradasi hero */
+  --color-blue-dark: #1e3a8a;
+  --color-blue-dark-hover: #16306f;
 
-  /* Oranye */
-  --color-accent: #f08a3c;
-  --color-accent-hover: #de7728;
-  --color-orange-soft: #fff3e8;
-  --color-orange-ink: #b85a14;
-  /* Versi lebih gelap khusus teks di atas latar oranye lembut (kontras 4.88:1). */
-  --color-orange-deep: #ab5210;
+  /* Biru sedang: ujung gradasi hero, ikon, garis fokus, hover */
+  --color-blue-mid: #3b6fd8;
+
+  /* Biru muda: latar kotak tips, badge, menu aktif */
+  --color-blue-soft: #eaf2ff;
 
   /* Teks & kode */
   --color-ink: #1e293b;
@@ -44,7 +40,7 @@
 
   /* Cincin fokus yang jelas saat pindah pakai keyboard (Tab). */
   :focus-visible {
-    outline: 2px solid var(--color-hero-from);
+    outline: 2px solid var(--color-blue-mid);
     outline-offset: 2px;
     border-radius: 0.5rem;
   }
@@ -59,7 +55,7 @@
 }
 
 /* Warna sintaks C++ di atas latar gelap lembut (#1E293B).
-   Hanya pakai keluarga biru, putih, dan oranye agar serasi. */
+   Hanya pakai keluarga biru dan putih agar serasi. */
 .hljs-comment,
 .hljs-quote {
   color: #8496ad;
@@ -81,12 +77,12 @@
 .hljs-string,
 .hljs-char,
 .hljs-string-link {
-  color: #ffb27a;
+  color: #6ec6ff;
 }
 
 .hljs-number,
 .hljs-boolean {
-  color: #ffcf8a;
+  color: #dbe9ff;
 }
 
 .hljs-meta,

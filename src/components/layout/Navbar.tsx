@@ -28,8 +28,8 @@ export default function Navbar() {
   const onRingkasan = location.pathname === routes.ringkasan
 
   const linkBase = 'rounded-xl px-3 py-2 text-sm font-medium transition-colors'
-  const linkIdle = 'text-ink-muted hover:bg-blue-soft hover:text-blue-ink'
-  const linkActive = 'bg-blue-soft text-blue-ink'
+  const linkIdle = 'text-ink-muted hover:bg-blue-soft hover:text-blue-dark'
+  const linkActive = 'bg-blue-soft text-blue-dark'
 
   return (
     <>
@@ -81,21 +81,21 @@ export default function Navbar() {
             <Link
               to={routes.home}
               aria-label="Beranda"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
             >
               <Home className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to={routes.petaBagian}
               aria-label="Daftar Materi"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
             >
               <LayoutGrid className="h-5 w-5" aria-hidden="true" />
             </Link>
             <Link
               to={routes.ringkasan}
               aria-label="Ringkasan Sintaks"
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted hover:bg-blue-soft hover:text-blue-dark"
             >
               <FileCode2 className="h-5 w-5" aria-hidden="true" />
             </Link>
@@ -106,14 +106,14 @@ export default function Navbar() {
             onClick={() => setSearchOpen(true)}
             aria-label="Cari materi cepat"
             aria-haspopup="dialog"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-ink"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <Link
             to={ctaTo}
-            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent-hover sm:px-4"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-dark px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-dark-hover sm:px-4"
           >
             <PlayCircle className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{ctaLabel}</span>

@@ -126,7 +126,7 @@ export default function CodeBlock({
                   aria-expanded={isActive}
                   className={`flex w-full items-baseline gap-3 px-4 py-0.5 text-left transition-colors ${
                     isActive
-                      ? 'bg-accent/20'
+                      ? 'bg-blue-mid/35'
                       : 'hover:bg-white/[0.06]'
                   }`}
                 >
@@ -156,9 +156,9 @@ export default function CodeBlock({
               {isActive && note && (
                 <div
                   ref={explanationRef}
-                  className="mx-4 my-1.5 rounded-xl border border-accent/30 bg-accent/15 px-3 py-2 text-xs leading-relaxed text-white"
+                  className="mx-4 my-1.5 rounded-xl border border-blue-mid/40 bg-blue-mid/20 px-3 py-2 text-xs leading-relaxed text-white"
                 >
-                  <span className="font-semibold text-orange-soft">
+                  <span className="font-semibold text-blue-soft">
                     Baris {index + 1}:
                   </span>{' '}
                   {note}
@@ -184,7 +184,7 @@ function LineNumber({ n, active }: { n: number; active: boolean }) {
   return (
     <span
       className={`w-5 shrink-0 select-none text-right text-[11px] tabular-nums ${
-        active ? 'text-accent' : 'text-white/50'
+        active ? 'text-blue-soft' : 'text-white/50'
       }`}
       aria-hidden="true"
     >

@@ -63,14 +63,14 @@ export default function HomePage() {
               aria-label="Progres belajar keseluruhan"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-hero-from to-hero-to transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-blue-dark to-blue-mid transition-all"
                 style={{ width: `${percent}%` }}
               />
             </div>
             {allDone && (
-              <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-blue-ink">
+              <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-blue-dark">
                 <CheckCircle2
-                  className="h-3.5 w-3.5 text-emerald-600"
+                  className="h-3.5 w-3.5 text-blue-dark"
                   aria-hidden="true"
                 />
                 Semua materi sudah selesai.
@@ -94,10 +94,10 @@ export default function HomePage() {
               <Link
                 key={section.id}
                 to={first ? routes.materi(first.slug) : routes.home}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-hero-to/60"
+                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)] transition-all hover:-translate-y-0.5 hover:border-blue-mid/60"
               >
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-base font-bold text-blue-ink">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-base font-bold text-blue-dark">
                     {section.id}
                   </span>
                   <div className="min-w-0">
@@ -113,15 +113,15 @@ export default function HomePage() {
                 <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3">
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      finished ? 'text-blue-ink' : 'text-ink-muted'
+                      finished ? 'text-blue-dark' : 'text-ink-muted'
                     }`}
                   >
                     {finished && (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                      <CheckCircle2 className="h-4 w-4 text-blue-dark" aria-hidden="true" />
                     )}
                     {done}/{total} selesai
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-blue-soft px-3.5 py-2 text-sm font-semibold text-blue-ink transition-colors group-hover:bg-hero-from group-hover:text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-blue-soft px-3.5 py-2 text-sm font-semibold text-blue-dark transition-colors group-hover:bg-blue-dark group-hover:text-white">
                     Buka Bagian
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>

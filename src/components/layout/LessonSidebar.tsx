@@ -61,14 +61,14 @@ export default function LessonSidebar({
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <span className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <BookOpen className="h-4 w-4 text-blue-ink" aria-hidden="true" />
+            <BookOpen className="h-4 w-4 text-blue-dark" aria-hidden="true" />
             Daftar Materi
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup daftar materi"
-            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-ink"
+            className="rounded-lg p-2 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -89,7 +89,7 @@ export default function LessonSidebar({
                   onClick={() => setExpanded(isOpen ? null : section.id)}
                   className="flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-blue-soft"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-bold text-blue-ink">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-bold text-blue-dark">
                     {section.id}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -154,7 +154,7 @@ function SidebarItem({
         aria-current={active ? 'page' : undefined}
         className={`flex items-start gap-2 rounded-xl px-2.5 py-2.5 text-sm transition-colors ${
           active
-            ? 'bg-blue-soft font-semibold text-blue-ink'
+            ? 'bg-blue-soft font-semibold text-blue-dark'
             : 'text-ink-muted hover:bg-blue-soft/60 hover:text-ink'
         }`}
       >
@@ -162,7 +162,7 @@ function SidebarItem({
         <span className="min-w-0 flex-1 leading-snug">{title}</span>
         {done && (
           <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+            className="mt-0.5 h-4 w-4 shrink-0 text-blue-dark"
             aria-label="Sudah selesai"
           />
         )}

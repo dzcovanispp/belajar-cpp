@@ -36,7 +36,7 @@ export default function HeroBanner({
   return (
     <section
       id="beranda"
-      className="relative overflow-hidden bg-gradient-to-br from-hero-from via-hero-from to-hero-to pb-28 pt-10 sm:pb-32 sm:pt-14"
+      className="relative overflow-hidden bg-gradient-to-br from-blue-dark via-blue-dark to-blue-mid pb-28 pt-10 sm:pb-32 sm:pt-14"
     >
       {/* Ornamen latar tipis */}
       <div
@@ -58,7 +58,7 @@ export default function HeroBanner({
           </p>
           <Link
             to={to}
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-base font-semibold text-ink shadow-lg shadow-ink/10 transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-base font-semibold text-blue-dark shadow-lg shadow-blue-dark/25 transition-colors hover:bg-blue-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <PlayIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="max-w-[16rem] truncate sm:max-w-none">

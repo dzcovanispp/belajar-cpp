@@ -37,7 +37,7 @@ export default function FeatureCards() {
           key={title}
           className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-5 shadow-[0_10px_30px_-12px_rgba(30,41,59,0.25)]"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-blue-ink">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-blue-dark">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">

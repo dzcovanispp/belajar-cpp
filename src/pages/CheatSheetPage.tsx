@@ -87,7 +87,7 @@ export default function CheatSheetPage() {
       {/* Judul + kotak cari */}
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-[0_8px_24px_-14px_rgba(30,41,59,0.28)]">
         <div className="flex items-start gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-blue-ink">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-soft text-blue-dark">
             <FileCode2 className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -112,14 +112,14 @@ export default function CheatSheetPage() {
             }}
             placeholder="Cari sintaks, misal: cout, const, getline..."
             aria-label="Cari sintaks"
-            className="w-full rounded-xl border border-line bg-page py-2.5 pl-9 pr-9 text-sm text-ink outline-none transition-colors focus:border-accent"
+            className="w-full rounded-xl border border-line bg-page py-2.5 pl-9 pr-9 text-sm text-ink outline-none transition-colors focus:border-blue-mid"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Hapus pencarian"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-ink"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-ink-muted transition-colors hover:bg-blue-soft hover:text-blue-dark"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -143,7 +143,7 @@ export default function CheatSheetPage() {
               {column.map((group) => (
                 <section key={group.sectionId} aria-label={group.title}>
                   <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-bold text-blue-ink">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-soft text-xs font-bold text-blue-dark">
                       {group.sectionId}
                     </span>
                     Bagian {group.sectionId}: {group.title}
