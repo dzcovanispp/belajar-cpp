@@ -143,6 +143,9 @@ export default function HeroCodePreview() {
     setTabId(id)
     setActiveLine(0)
     setLocked(false)
+    // Kursor mouse masih berada di atas kartu setelah klik tab, jadi pause-hover
+    // dilepas dulu. Pause-hover aktif lagi begitu kursor keluar lalu masuk lagi.
+    setHovered(false)
   }
 
   const note = tab.lines[activeLine]?.note ?? ''
@@ -269,7 +272,13 @@ export default function HeroCodePreview() {
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => pickTab(item.id)}
+                  onClick={(event) => {
+                    pickTab(item.id)
+                    // Klik mouse bikin tombol ini dapat fokus (onFocus kartu -> pause).
+                    // Lepas fokusnya supaya sorotan otomatis lanjut jalan setelah ganti tab.
+                    // Klik keyboard (detail = 0) dibiarkan tetap fokus.
+                    if (event.detail > 0) event.currentTarget.blur()
+                  }}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-white ${
                     selected
                       ? 'bg-blue-mid text-white'
