@@ -11,6 +11,8 @@ interface PreviewTab {
   id: string
   label: string
   lines: PreviewLine[]
+  /** Output nyata program kalau kode tab ini dijalankan. */
+  output: string
 }
 
 /** Contoh kode pendek + arti tiap barisnya (bahasa sesederhana materi). */
@@ -18,6 +20,7 @@ const TABS: PreviewTab[] = [
   {
     id: 'output',
     label: 'Output',
+    output: 'Halo, dunia!',
     lines: [
       {
         code: '#include <iostream>',
@@ -44,6 +47,7 @@ const TABS: PreviewTab[] = [
   {
     id: 'loop',
     label: 'Loop',
+    output: '1 2 3',
     lines: [
       {
         code: '#include <iostream>',
@@ -74,6 +78,7 @@ const TABS: PreviewTab[] = [
   {
     id: 'fungsi',
     label: 'Fungsi',
+    output: 'Halo!',
     lines: [
       {
         code: 'void sapa() {',
@@ -144,37 +149,95 @@ export default function HeroCodePreview() {
 
   return (
     <div className="relative">
-      {/* Chip simbol kecil mengambang pelan (diam kalau gerakan dimatikan) */}
-      <span
+      {/* Jejak PCB tipis tanpa animasi. Dirender sebelum kartu supaya berada di belakangnya.
+          Pada viewBox 460x300, tepi kartu ada di sekitar x 32..428 dan y 29..271, jadi ujung jalur
+          yang menyentuh x 8 / 452 dan y 6 / 292 menyembul keluar kartu (±25-30px di desktop). */}
+      <svg
         aria-hidden="true"
-        className="float-chip pointer-events-none absolute -left-2 -top-3 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-left-5 sm:top-2"
+        viewBox="0 0 460 300"
+        preserveAspectRatio="none"
+        fill="none"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[calc(100%+56px)] w-[calc(100%+32px)] -translate-x-1/2 -translate-y-1/2 select-none sm:h-[calc(100%+76px)] sm:w-[calc(100%+72px)]"
       >
-        {'{ }'}
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '0.9s' }}
-        className="float-chip pointer-events-none absolute -right-1 top-10 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-right-5"
-      >
-        {'<<'}
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '1.8s' }}
-        className="float-chip pointer-events-none absolute -left-1 bottom-12 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:-left-6"
-      >
-        int
-      </span>
-      <span
-        aria-hidden="true"
-        style={{ animationDelay: '2.6s' }}
-        className="float-chip pointer-events-none absolute -bottom-3 right-6 z-10 rounded-lg border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm sm:right-10"
-      >
-        ;
-      </span>
+        {/* 4 jalur putih transparan (keluar kiri, kiri bawah, kanan atas, kanan bawah) */}
+        <path
+          d="M120 96 H56 V60 H8"
+          stroke="rgba(255,255,255,0.30)"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M118 204 H70 V238 H34 L8 264"
+          stroke="rgba(255,255,255,0.30)"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M330 100 H366 V72 H424 L452 44"
+          stroke="rgba(255,255,255,0.30)"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M340 210 H400 V248 H430 L452 270"
+          stroke="rgba(255,255,255,0.30)"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        {/* 2 jalur biru muda (keluar atas dan bawah) */}
+        <path
+          d="M206 108 V74 H246 V44 H168 V6"
+          stroke="#EAF2FF"
+          strokeOpacity="0.38"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M262 214 V246 H226 V292"
+          stroke="#EAF2FF"
+          strokeOpacity="0.38"
+          strokeWidth="1.1"
+          strokeLinecap="square"
+          strokeLinejoin="miter"
+          vectorEffect="non-scaling-stroke"
+        />
+        {/* 4 titik solder di ujung jalur: 3 putih (0.55) + 1 biru muda (0.65) */}
+        <circle cx="8" cy="60" r="2.4" fill="rgba(255,255,255,0.55)" />
+        <circle cx="8" cy="264" r="2.4" fill="rgba(255,255,255,0.55)" />
+        <circle cx="452" cy="44" r="2.4" fill="rgba(255,255,255,0.55)" />
+        <circle cx="168" cy="6" r="2.4" fill="#EAF2FF" fillOpacity="0.65" />
+        {/* 2 via ring (stroke tanpa fill) di ujung dua jalur lainnya */}
+        <circle
+          cx="452"
+          cy="270"
+          r="3"
+          stroke="rgba(255,255,255,0.45)"
+          strokeWidth="1.1"
+          vectorEffect="non-scaling-stroke"
+        />
+        <circle
+          cx="226"
+          cy="292"
+          r="3"
+          stroke="#EAF2FF"
+          strokeOpacity="0.55"
+          strokeWidth="1.1"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
 
       <div
-        className="overflow-hidden rounded-2xl border border-white/15 bg-code shadow-[0_24px_50px_-24px_rgba(15,23,42,0.85)]"
+        className="relative overflow-hidden rounded-2xl border border-white/15 bg-code shadow-[0_24px_50px_-24px_rgba(15,23,42,0.85)]"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => {
           setHovered(false)
@@ -220,11 +283,12 @@ export default function HeroCodePreview() {
           </div>
         </div>
 
-        {/* Baris kode yang bisa diklik */}
+        {/* Baris kode yang bisa diklik. Tinggi tetap supaya kartu tidak melompat saat pindah tab
+            (termasuk saat scrollbar horizontal muncul di layar sempit). */}
         <div
           role="tabpanel"
           aria-label={`Contoh kode ${tab.label}`}
-          className="overflow-x-auto px-2 py-2 font-mono text-[12.5px] leading-6 scroll-soft"
+          className="h-[196px] overflow-x-auto px-2 py-2 font-mono text-[12.5px] leading-6 scroll-soft"
         >
           {tab.lines.map((_line, index) => {
             const isActive = index === activeLine
@@ -261,12 +325,35 @@ export default function HeroCodePreview() {
           })}
         </div>
 
-        {/* Catatan 1 baris untuk baris yang disorot */}
-        <div className="flex min-h-10 items-center gap-2 border-t border-white/10 px-3 py-1.5 text-xs leading-snug text-blue-soft">
+        {/* Catatan 1 baris untuk baris yang disorot. Tinggi tetap 2 baris teks. */}
+        <div className="flex h-12 items-center gap-2 border-t border-white/10 px-3 py-1.5 text-xs leading-snug text-blue-soft">
           <span className="shrink-0 rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-white/80">
             baris {activeLine + 1}
           </span>
-          <span>{note}</span>
+          <span className="line-clamp-2">{note}</span>
+        </div>
+
+        {/* Bar output terminal. Semua output tab menempati sel grid yang sama supaya tinggi kartu tidak loncat. */}
+        <div className="grid border-t border-white/10 bg-white/[0.04] px-3 py-2 font-mono text-[11.5px] leading-snug">
+          {TABS.map((item) => {
+            const selected = item.id === tab.id
+            return (
+              <div
+                key={item.id}
+                aria-hidden={!selected}
+                className={`col-start-1 row-start-1 flex min-w-0 items-baseline gap-1.5 transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                  selected ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+              >
+                <span aria-hidden="true" className="shrink-0 text-blue-soft">
+                  &gt;
+                </span>
+                <span className="min-w-0 break-words text-white/85">
+                  {item.output}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>
